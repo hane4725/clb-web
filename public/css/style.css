@@ -1,6 +1,6 @@
-/* ==============================================================================
-   UHL ACTIVE - Modern CSS Design System (Sprint 2 - Tuần 2)
-   Căn cứ: Mẫu thiết kế Lan Frontend & Chuẩn Vanilla CSS không framework
+﻿/* ==============================================================================
+   UHL ACTIVE - Modern CSS Design System (Sprint 2 - Tuáº§n 2)
+   CÄƒn cá»©: Máº«u thiáº¿t káº¿ Lan Frontend & Chuáº©n Vanilla CSS khĂ´ng framework
    ============================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -272,7 +272,7 @@ body {
 }
 
 /* ==============================================================================
-   3. HEALTH CHECK STATUS WIDGET (Yêu cầu Nhiệm vụ 6 Tuần 2)
+   3. HEALTH CHECK STATUS WIDGET (YĂªu cáº§u Nhiá»‡m vá»¥ 6 Tuáº§n 2)
    ============================================================================== */
 .health-widget {
   background: #ffffff;
@@ -510,7 +510,7 @@ body {
 }
 
 /* ==============================================================================
-   5. ACTIVITIES GRID (Trang chủ theo Mockup Lan)
+   5. ACTIVITIES GRID (Trang chá»§ theo Mockup Lan)
    ============================================================================== */
 .section-header {
   display: flex;
@@ -745,7 +745,7 @@ body {
    8. RESPONSIVE - MOBILE FIRST (Check 375px & 1366px)
    ============================================================================== */
 
-/* Mặc định: Mobile */
+/* Máº·c Ä‘á»‹nh: Mobile */
 .container {
   width: 100%;
   padding-left: 16px;
@@ -870,7 +870,7 @@ body {
   }
 }
 
-/* Desktop màn hình lớn */
+/* Desktop mĂ n hĂ¬nh lá»›n */
 @media (min-width: 1024px) {
   .activity-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -881,7 +881,7 @@ body {
    9. COMMON COMPONENTS - BUTTON, FORM, TABLE, BADGE
    ============================================================================== */
 
-/* Button dùng chung */
+/* Button dĂ¹ng chung */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -925,7 +925,7 @@ body {
   pointer-events: none;
 }
 
-/* Input và Form */
+/* Input vĂ  Form */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -990,7 +990,7 @@ body {
   border-bottom: none;
 }
 
-/* Badge trạng thái */
+/* Badge tráº¡ng thĂ¡i */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -1023,7 +1023,7 @@ body {
 }
 
 /* ==============================================================================
-   10. THÔNG BÁO (ALERT), LOADING & EMPTY STATE (README dòng 424 & 448)
+   10. THĂ”NG BĂO (ALERT), LOADING & EMPTY STATE (README dĂ²ng 424 & 448)
    ============================================================================== */
 .alert {
   padding: 12px 16px;
@@ -1060,14 +1060,14 @@ body {
   border: 1px solid #bae6fd;
 }
 
-/* Trạng thái Không có dữ liệu */
+/* Tráº¡ng thĂ¡i KhĂ´ng cĂ³ dá»¯ liá»‡u */
 .empty-state {
   text-align: center;
   padding: 48px 20px;
   color: var(--slate-500);
 }
 
-/* Hiệu ứng Đang tải */
+/* Hiá»‡u á»©ng Äang táº£i */
 .spinner {
   width: 32px;
   height: 32px;
@@ -1081,3 +1081,263 @@ body {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+/* ==============================================================================
+   9. ACTIVITY DETAIL PAGE - TRANG CHI TIáº¾T HOáº T Äá»˜NG
+   ============================================================================== */
+
+/* ÄÆ°á»ng dáº«n Ä‘iá»u hÆ°á»›ng */
+.activity-detail-page {
+  padding-bottom: 48px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 24px 0;
+  font-size: 14px;
+  color: var(--slate-500);
+}
+
+.breadcrumb a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Khu vá»±c tá»•ng quan */
+.detail-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.detail-banner {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #bae6fd, #dbeafe);
+  border-radius: var(--radius-lg);
+}
+
+.detail-banner-icon {
+  font-size: 100px;
+}
+
+.detail-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+}
+
+.detail-category {
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--primary-50);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.detail-summary h1 {
+  margin: 0;
+  color: var(--slate-800);
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+.detail-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detail-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--slate-600);
+  font-size: 14px;
+}
+
+/* NĂºt Ä‘Äƒng kĂ½ */
+.btn-register {
+  min-width: 180px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-register:hover:not(:disabled) {
+  filter: brightness(0.9);
+  transform: translateY(-2px);
+}
+
+.btn-register:disabled {
+  background: var(--slate-400);
+  cursor: not-allowed;
+}
+
+.registration-message {
+  margin: 0;
+  font-size: 14px;
+  color: var(--slate-600);
+}
+
+/* Khu vá»±c ná»™i dung bĂªn dÆ°á»›i */
+.detail-content-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.detail-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detail-description,
+.detail-evidence,
+.detail-sidebar {
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+.detail-description h2,
+.detail-evidence h3,
+.detail-sidebar h2 {
+  margin: 0 0 20px;
+  color: var(--slate-800);
+  font-size: 20px;
+}
+
+.detail-description #activity-description {
+  color: var(--slate-600);
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.evidence-placeholder {
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--slate-50);
+  border: 1px dashed var(--slate-300);
+  border-radius: var(--radius-md);
+  color: var(--slate-500);
+}
+
+.evidence-placeholder span {
+  font-size: 32px;
+}
+
+.evidence-placeholder p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Báº£ng thĂ´ng tin chi tiáº¿t */
+.detail-info-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.detail-info-item:first-child {
+  padding-top: 0;
+}
+
+.detail-info-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.detail-info-item span {
+  color: var(--slate-500);
+  font-size: 13px;
+}
+
+.detail-info-item strong {
+  color: var(--slate-800);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* ThĂ´ng bĂ¡o lá»—i */
+.detail-error {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md);
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+/* Responsive trang chi tiáº¿t */
+@media (max-width: 768px) {
+  .detail-hero,
+  .detail-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-hero {
+    padding: 18px;
+    gap: 22px;
+  }
+
+  .detail-banner {
+    min-height: 200px;
+  }
+
+  .detail-banner-icon {
+    font-size: 76px;
+  }
+
+  .detail-summary h1 {
+    font-size: 22px;
+  }
+
+  .detail-description,
+  .detail-evidence,
+  .detail-sidebar {
+    padding: 20px;
+  }
+}
+
