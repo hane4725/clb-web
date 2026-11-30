@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết hoạt động - UHL Active</title>
+    <meta name="description" content="Chi tiết hoạt động câu lạc bộ sinh viên Đại học Hạ Long">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="/" class="logo-wrapper">
+            <div class="logo-icon">U</div>
+            <div class="logo-text">
+                <span class="logo-title">UHL ACTIVE</span>
+                <span class="logo-subtitle">CLB Sinh viên</span>
+            </div>
+        </a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Trang chủ</a></li>
+                <li><a href="/#activities" class="nav-link active">Hoạt động</a></li>
+                <li><a href="/#about" class="nav-link">Giới thiệu</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="#login" class="btn-login">
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                Đăng nhập
+            </a>
+        </div>
+    </div>
+</header>
+
+
+    
+<main class="container activity-detail-page">
+
+    <!-- 1. ĐƯỜNG DẪN ĐIỀU HƯỚNG -->
+    <nav class="breadcrumb" aria-label="Đường dẫn">
+        <a href="/">Trang chủ</a>
+        <span>›</span>
+        <a href="/#activities">Hoạt động</a>
+        <span>›</span>
+        <span>Chi tiết</span>
+    </nav>
+
+    <!-- 2. THÔNG TIN TỔNG QUAN HOẠT ĐỘNG -->
+    <section class="detail-hero">
+
+        <!-- Hình ảnh hoạt động -->
+        <div class="detail-banner" id="activity-banner">
+            <div class="detail-banner-icon" aria-hidden="true">🎓</div>
+        </div>
+
+        <!-- Thông tin và đăng ký -->
+        <div class="detail-summary">
+
+            <span class="detail-category" id="activity-category">
+                Đang tải...
+            </span>
+
+            <h1 id="activity-title">
+                Đang tải thông tin hoạt động...
+            </h1>
+
+            <div class="detail-meta-list">
+
+                <div class="detail-meta-item">
+                    <span>📍</span>
+                    <span id="activity-location">Đang tải...</span>
+                </div>
+
+                <div class="detail-meta-item">
+                    <span>📅</span>
+                    <span id="activity-start">Đang tải...</span>
+                </div>
+
+                <div class="detail-meta-item">
+                    <span>👥</span>
+                    <span id="activity-capacity">Đang tải...</span>
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="btn-register"
+                id="btn-register"
+                disabled
+            >
+                Đang tải...
+            </button>
+
+            <p
+                class="registration-message"
+                id="registration-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </div>
+    </section>
+
+    <!-- 3. NỘI DUNG CHI TIẾT -->
+    <section class="detail-content-grid">
+
+        <!-- Cột bên trái -->
+        <div class="detail-main-content">
+
+            <article class="detail-description">
+                <h2>Mô tả hoạt động</h2>
+
+                <div id="activity-description">
+                    Đang tải nội dung hoạt động...
+                </div>
+            </article>
+
+            <!-- Khu vực minh chứng theo bố cục wireframe -->
+            <section class="detail-evidence">
+                <h3>Minh chứng hoạt động</h3>
+
+                <div class="evidence-placeholder">
+                    <span>📁</span>
+                    <p>Chưa có minh chứng được hiển thị.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Cột bên phải -->
+        <aside class="detail-sidebar">
+
+            <h2>Thông tin chi tiết</h2>
+
+            <div class="detail-info-list">
+
+                <div class="detail-info-item">
+                    <span>Người tạo</span>
+                    <strong id="activity-creator">Đang tải...</strong>
+                </div>
+
+                <div class="detail-info-item">
+                    <span>Thời gian bắt đầu</span>
+                    <strong id="activity-start-full">Đang tải...</strong>
+                </div>
+
+                <div class="detail-info-item">
+                    <span>Thời gian kết thúc</span>
+                    <strong id="activity-end">Đang tải...</strong>
+                </div>
+
+                <div class="detail-info-item">
+                    <span>Sức chứa</span>
+                    <strong id="activity-total-capacity">Đang tải...</strong>
+                </div>
+
+                <div class="detail-info-item">
+                    <span>Số đã đăng ký</span>
+                    <strong id="activity-registered">Đang tải...</strong>
+                </div>
+
+                <div class="detail-info-item">
+                    <span>Còn lại</span>
+                    <strong id="activity-remaining">Đang tải...</strong>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+    <!-- 4. KHU VỰC THÔNG BÁO LỖI -->
+    <div
+        class="detail-error"
+        id="activity-error"
+        role="alert"
+        hidden
+    ></div>
+
+</main>
+
+
+    <footer>
+        <!-- Chân trang -->
+    </footer>
+
+    <script type="module" src="js/activity.js"></script>
+</body>
+</html>
