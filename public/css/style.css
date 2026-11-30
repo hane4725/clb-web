@@ -1144,6 +1144,7 @@ body {
   font-size: 12.5px;
   color: var(--slate-600);
 }
+
 /* ==============================================================================
    9. ACTIVITY DETAIL PAGE - TRANG CHI TIẾT HOẠT ĐỘNG
    ============================================================================== */
@@ -1374,6 +1375,7 @@ body {
 
 /* Responsive trang chi tiết */
 @media (max-width: 768px) {
+
   .detail-hero,
   .detail-content-grid {
     grid-template-columns: 1fr;
@@ -1402,4 +1404,3 @@ body {
     padding: 20px;
   }
 }
-

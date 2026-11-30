@@ -47,13 +47,13 @@ INSERT INTO `activities` (`id`, `title`, `description`, `location`, `start_at`, 
 (1, 'Hiến máu tình nguyện - Giọt hồng tri ân 2026', 'Ngày hội hiến máu nhân đạo thường niên của sinh viên toàn trường UHL, mỗi giọt máu cho đi một cuộc đời ở lại.', 'Hội trường Tòa nhà A', '2026-11-05 07:30:00', '2026-11-05 11:30:00', 50, 1, '2026-10-10 08:00:00'),
 
 -- Hoạt động 2: Hội thảo công nghệ
-(2, 'Hội thảo: Lập trình Web Fullstack với Node.js thuần', 'Chia sẻ kinh nghiệm xây dựng ứng dụng không dùng framework, hiểu sâu về HTTP protocol và RESTful API.', 'Phòng Lab 402 - Nhà C', '2026-11-08 14:00:00', '2026-11-08 17:00:00', 30, 2, '2026-10-10 09:00:00'),
+(2, 'Hội thảo học thuật: Lập trình Web Fullstack với Node.js thuần', 'Chia sẻ kinh nghiệm xây dựng ứng dụng không dùng framework, hiểu sâu về HTTP protocol và RESTful API.', 'Phòng Lab 402 - Nhà C', '2026-11-08 14:00:00', '2026-11-08 17:00:00', 30, 2, '2026-10-10 09:00:00'),
 
 -- Hoạt động 3: Thể thao
-(3, 'Giải bóng đá mini UHL Active Cup 2026', 'Giải bóng đá nam phong trào chào mừng ngày nhà giáo Việt Nam 20/11.', 'Sân bóng cỏ nhân tạo khu Thể Thao', '2026-11-12 08:00:00', '2026-11-15 17:00:00', 20, 1, '2026-10-11 10:00:00'),
+(3, 'Giải thể thao: Bóng đá mini UHL Active Cup 2026', 'Giải bóng đá nam phong trào chào mừng ngày nhà giáo Việt Nam 20/11.', 'Sân bóng cỏ nhân tạo khu Thể Thao', '2026-11-12 08:00:00', '2026-11-15 17:00:00', 20, 1, '2026-10-11 10:00:00'),
 
 -- Hoạt động 4: Tình nguyện xanh
-(4, 'Chiến dịch Chủ nhật xanh: Dọn sạch khuôn viên ký túc xá', 'Chung tay bảo vệ môi trường, thu gom rác thải nhựa và trồng cây xanh khu vực khuôn viên trường.', 'Cổng Ký túc xá sinh viên', '2026-11-16 07:00:00', '2026-11-16 10:30:00', 40, 2, '2026-10-12 11:00:00'),
+(4, 'Chiến dịch tình nguyện Chủ nhật xanh: Dọn sạch khuôn viên ký túc xá', 'Chung tay bảo vệ môi trường, thu gom rác thải nhựa và trồng cây xanh khu vực khuôn viên trường.', 'Cổng Ký túc xá sinh viên', '2026-11-16 07:00:00', '2026-11-16 10:30:00', 40, 2, '2026-10-12 11:00:00'),
 
 -- Hoạt động 5: Kỹ năng mềm
 (5, 'Tập huấn kỹ năng lãnh đạo và quản lý đội nhóm', 'Khóa bồi dưỡng kỹ năng giao tiếp, giải quyết xung đột và quản trị dự án theo phương pháp Scrum cho cán bộ CLB.', 'Phòng Hội thảo 201', '2026-11-20 08:30:00', '2026-11-20 11:30:00', 25, 1, '2026-10-13 14:00:00'),
@@ -65,16 +65,16 @@ INSERT INTO `activities` (`id`, `title`, `description`, `location`, `start_at`, 
 (7, 'Cuộc thi Ý tưởng sáng tạo khởi nghiệp UHL Innovation', 'Sân chơi dành cho các nhóm sinh viên có dự án khởi nghiệp công nghệ thông tin và chuyển đổi số.', 'Hội trường lớn 500 chỗ', '2026-11-28 08:00:00', '2026-11-28 16:30:00', 60, 1, '2026-10-15 09:30:00'),
 
 -- Hoạt động 8: Workshop kỹ thuật
-(8, 'Workshop: Quản lý mã nguồn với Git và GitHub Actions', 'Thực hành phân nhánh, mở PR, xử lý conflict và tự động hóa kiểm thử mã nguồn bằng CI/CD.', 'Phòng máy tính PM03', '2026-12-02 13:30:00', '2026-12-02 16:30:00', 35, 2, '2026-10-16 10:00:00'),
+(8, 'Workshop học thuật: Quản lý mã nguồn với Git và GitHub Actions', 'Thực hành phân nhánh, mở PR, xử lý conflict và tự động hóa kiểm thử mã nguồn bằng CI/CD.', 'Phòng máy tính PM03', '2026-12-02 13:30:00', '2026-12-02 16:30:00', 35, 2, '2026-10-16 10:00:00'),
 
 -- Hoạt động 9: Giao lưu quốc tế
-(9, 'Câu lạc bộ tiếng Anh: Giao lưu cùng sinh viên quốc tế', 'Chủ đề: Văn hóa và phong tục tập quán các nước Đông Nam Á. Trao đổi bằng 100% tiếng Anh.', 'Phòng sinh hoạt CLB', '2026-12-05 18:00:00', '2026-12-05 20:30:00', 45, 1, '2026-10-17 11:00:00'),
+(9, 'Câu lạc bộ tiếng Anh: Giao lưu văn hóa cùng sinh viên quốc tế', 'Chủ đề: Văn hóa và phong tục tập quán các nước Đông Nam Á. Trao đổi bằng 100% tiếng Anh.', 'Phòng sinh hoạt CLB', '2026-12-05 18:00:00', '2026-12-05 20:30:00', 45, 1, '2026-10-17 11:00:00'),
 
 -- Hoạt động 10: ĐẶC BIỆT - Dùng test tính năng ĐÃ HẾT CHỖ (Capacity = 2, đăng ký đủ 2 người)
-(10, 'Buổi tư vấn chuyên sâu 1-1 cùng chuyên gia hướng nghiệp', 'Chương trình định hướng nghề nghiệp giới hạn số lượng sinh viên tham gia để đảm bảo chất lượng cố vấn.', 'Phòng Tư vấn A105', '2026-12-08 09:00:00', '2026-12-08 11:00:00', 2, 2, '2026-10-18 13:00:00'),
+(10, 'Tư vấn kỹ năng nghề nghiệp 1-1 cùng chuyên gia hướng nghiệp', 'Chương trình định hướng nghề nghiệp giới hạn số lượng sinh viên tham gia để đảm bảo chất lượng cố vấn.', 'Phòng Tư vấn A105', '2026-12-08 09:00:00', '2026-12-08 11:00:00', 2, 2, '2026-10-18 13:00:00'),
 
 -- Hoạt động 11: Văn hóa thể thao
-(11, 'Giải cờ vua - cờ tướng UHL mở rộng', 'Thi đấu giao hữu các môn thể thao trí tuệ giữa các câu lạc bộ trong trường.', 'Nhà đa năng', '2026-12-12 08:00:00', '2026-12-12 17:00:00', 24, 1, '2026-10-19 14:00:00'),
+(11, 'Giải thể thao cờ vua - cờ tướng UHL mở rộng', 'Thi đấu giao hữu các môn thể thao trí tuệ giữa các câu lạc bộ trong trường.', 'Nhà đa năng', '2026-12-12 08:00:00', '2026-12-12 17:00:00', 24, 1, '2026-10-19 14:00:00'),
 
 -- Hoạt động 12: Tổng kết
 (12, 'Lễ vinh danh thủ lĩnh CLB và Dạ hội chào năm mới 2027', 'Tổng kết hoạt động phong trào sinh viên năm 2026 và trao bằng khen cho các cá nhân xuất sắc.', 'Sảnh chính Tòa nhà A', '2026-12-30 18:30:00', '2026-12-30 22:00:00', 120, 1, '2026-10-20 15:00:00');

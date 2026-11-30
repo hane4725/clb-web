@@ -152,6 +152,26 @@ document.addEventListener('DOMContentLoaded', () => {
     { bg: 'linear-gradient(135deg, #fed7aa, #fdba74)', icon: '🎸', tagClass: 'tag-sports', tagName: 'Văn hóa' }
   ];
 
+  function getCardTheme(item, index) {
+    const title = (item.title || '').toLowerCase();
+    if (title.includes('học thuật') || title.includes('hội thảo') || title.includes('workshop')) {
+      return { bg: 'linear-gradient(135deg, #bae6fd, #7dd3fc)', icon: '💻', tagClass: 'tag-tech', tagName: 'Học thuật' };
+    }
+    if (title.includes('thể thao') || title.includes('bóng đá') || title.includes('cờ vua')) {
+      return { bg: 'linear-gradient(135deg, #a7f3d0, #6ee7b7)', icon: '⚽', tagClass: 'tag-sports', tagName: 'Thể thao' };
+    }
+    if (title.includes('tình nguyện') || title.includes('hiến máu') || title.includes('chủ nhật xanh')) {
+      return { bg: 'linear-gradient(135deg, #fecdd3, #fda4af)', icon: '🩸', tagClass: 'tag-volunteer', tagName: 'Tình nguyện' };
+    }
+    if (title.includes('văn hóa') || title.includes('nhạc') || title.includes('acoustic') || title.includes('dạ hội')) {
+      return { bg: 'linear-gradient(135deg, #fed7aa, #fdba74)', icon: '🎸', tagClass: 'tag-sports', tagName: 'Văn hóa' };
+    }
+    if (title.includes('kỹ năng') || title.includes('lãnh đạo') || title.includes('tư vấn') || title.includes('hướng nghiệp')) {
+      return { bg: 'linear-gradient(135deg, #fef08a, #fde047)', icon: '💡', tagClass: 'tag-tech', tagName: 'Kỹ năng' };
+    }
+    return cardThemes[index % cardThemes.length];
+  }
+
   function formatDateTime(startStr, endStr) {
     if (!startStr) return 'Đang cập nhật thời gian';
     const start = new Date(startStr);
@@ -209,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Render từng thẻ Card bằng DOM an toàn (Triệt tiêu 100% nguy cơ XSS)
       items.forEach((item, index) => {
-        const theme = cardThemes[index % cardThemes.length];
+        const theme = getCardTheme(item, index);
         const timeStr = formatDateTime(item.start_at, item.end_at);
         const capacity = Number(item.capacity ?? 0);
         const remaining = Number(item.remaining_seats ?? Math.max(0, capacity - Number(item.registered_count ?? 0)));
