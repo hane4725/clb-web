@@ -1,6 +1,6 @@
 ﻿/* ==============================================================================
-   UHL ACTIVE - Modern CSS Design System (Sprint 2 - Tuáº§n 2)
-   CÄƒn cá»©: Máº«u thiáº¿t káº¿ Lan Frontend & Chuáº©n Vanilla CSS khĂ´ng framework
+   UHL ACTIVE - Modern CSS Design System (Sprint 2 - Tuần 2)
+   Căn cứ: Mẫu thiết kế Lan Frontend & Chuẩn Vanilla CSS không framework
    ============================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -275,7 +275,7 @@ body {
 }
 
 /* ==============================================================================
-   3. HEALTH CHECK STATUS WIDGET (YĂªu cáº§u Nhiá»‡m vá»¥ 6 Tuáº§n 2)
+   3. HEALTH CHECK STATUS WIDGET (Yêu cầu Nhiệm vụ 6 Tuần 2)
    ============================================================================== */
 .health-widget {
   background: #ffffff;
@@ -522,7 +522,7 @@ body {
 }
 
 /* ==============================================================================
-   5. ACTIVITIES GRID (Trang chá»§ theo Mockup Lan)
+   5. ACTIVITIES GRID (Trang chủ theo Mockup Lan)
    ============================================================================== */
 .section-header {
   display: flex;
@@ -757,7 +757,7 @@ body {
    8. RESPONSIVE - MOBILE FIRST (Check 375px & 1366px)
    ============================================================================== */
 
-/* Máº·c Ä‘á»‹nh: Mobile */
+/* Mặc định: Mobile */
 .container {
   width: 100%;
   padding-left: 16px;
@@ -882,7 +882,7 @@ body {
   }
 }
 
-/* Desktop mĂ n hĂ¬nh lá»›n */
+/* Desktop màn hình lớn */
 @media (min-width: 1024px) {
   .activity-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -893,7 +893,7 @@ body {
    9. COMMON COMPONENTS - BUTTON, FORM, TABLE, BADGE
    ============================================================================== */
 
-/* Button dĂ¹ng chung */
+/* Button dùng chung */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -937,7 +937,7 @@ body {
   pointer-events: none;
 }
 
-/* Input vĂ  Form */
+/* Input và Form */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -1002,7 +1002,7 @@ body {
   border-bottom: none;
 }
 
-/* Badge tráº¡ng thĂ¡i */
+/* Badge trạng thái */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -1072,14 +1072,14 @@ body {
   border: 1px solid #bae6fd;
 }
 
-/* Tráº¡ng thĂ¡i KhĂ´ng cĂ³ dá»¯ liá»‡u */
+/* Trạng thái Không có dữ liệu */
 .empty-state {
   text-align: center;
   padding: 48px 20px;
   color: var(--slate-500);
 }
 
-/* Hiá»‡u á»©ng Äang táº£i */
+/* Hiệu ứng Đang tải */
 .spinner {
   width: 32px;
   height: 32px;
@@ -1144,12 +1144,11 @@ body {
   font-size: 12.5px;
   color: var(--slate-600);
 }
-=======
 /* ==============================================================================
-   9. ACTIVITY DETAIL PAGE - TRANG CHI TIáº¾T HOáº T Äá»˜NG
+   9. ACTIVITY DETAIL PAGE - TRANG CHI TIẾT HOẠT ĐỘNG
    ============================================================================== */
 
-/* ÄÆ°á»ng dáº«n Ä‘iá»u hÆ°á»›ng */
+/* Đường dẫn điều hướng */
 .activity-detail-page {
   padding-bottom: 48px;
 }
@@ -1173,7 +1172,7 @@ body {
   text-decoration: underline;
 }
 
-/* Khu vá»±c tá»•ng quan */
+/* Khu vực tổng quan */
 .detail-hero {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -1237,7 +1236,7 @@ body {
   font-size: 14px;
 }
 
-/* NĂºt Ä‘Äƒng kĂ½ */
+/* Nút đăng ký */
 .btn-register {
   min-width: 180px;
   padding: 13px 24px;
@@ -1267,7 +1266,7 @@ body {
   color: var(--slate-600);
 }
 
-/* Khu vá»±c ná»™i dung bĂªn dÆ°á»›i */
+/* Khu vực nội dung bên dưới */
 .detail-content-grid {
   display: grid;
   grid-template-columns: 1.8fr 1fr;
@@ -1328,7 +1327,7 @@ body {
   font-size: 14px;
 }
 
-/* Báº£ng thĂ´ng tin chi tiáº¿t */
+/* Bảng thông tin chi tiết */
 .detail-info-list {
   display: flex;
   flex-direction: column;
@@ -1362,7 +1361,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* ThĂ´ng bĂ¡o lá»—i */
+/* Thông báo lỗi */
 .detail-error {
   margin-top: 24px;
   padding: 16px;
@@ -1373,7 +1372,7 @@ body {
   font-size: 14px;
 }
 
-/* Responsive trang chi tiáº¿t */
+/* Responsive trang chi tiết */
 @media (max-width: 768px) {
   .detail-hero,
   .detail-content-grid {
