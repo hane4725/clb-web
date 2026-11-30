@@ -11,10 +11,10 @@
   --primary-hover: #0369a1;
   --primary-light: #e0f2fe;
   --primary-50: #f0f9ff;
-  
+
   --secondary: #0ea5e9;
   --accent: #38bdf8;
-  
+
   --slate-900: #0f172a;
   --slate-800: #1e293b;
   --slate-700: #334155;
@@ -25,37 +25,39 @@
   --slate-200: #e2e8f0;
   --slate-100: #f1f5f9;
   --slate-50: #f8fafc;
-  
+
   --success: #10b981;
   --success-bg: #ecfdf5;
   --warning: #f59e0b;
   --warning-bg: #fffbeb;
   --danger: #ef4444;
   --danger-bg: #fef2f2;
-  
+
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  
+
   /* Layout & Spacing */
   --container-max: 1200px;
   --radius-xl: 20px;
   --radius-lg: 14px;
   --radius-md: 10px;
   --radius-sm: 6px;
-  
+
   /* Shadows */
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-sm: 0 2px 4px 0 rgb(0 0 0 / 0.06);
   --shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.08);
   --shadow-lg: 0 12px 24px -4px rgb(15 23 42 / 0.1);
   --shadow-card: 0 10px 30px -10px rgba(2, 132, 199, 0.12);
-  
+
   /* Transitions */
   --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Reset & Base */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -159,7 +161,8 @@ body {
   transition: var(--transition);
 }
 
-.nav-link:hover, .nav-link.active {
+.nav-link:hover,
+.nav-link.active {
   color: var(--primary);
 }
 
@@ -336,8 +339,17 @@ body {
 }
 
 @keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 0.4; }
-  50% { transform: scale(1.6); opacity: 0; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
 }
 
 .health-title-group h3 {
@@ -1079,9 +1091,60 @@ body {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
+/* ==============================================================================
+   11. GIAO DIỆN ĐĂNG NHẬP (AUTH / LOGIN - README dòng 424 & 430)
+   ============================================================================== */
+.auth-wrapper {
+  min-height: calc(100vh - 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-md);
+}
+
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--slate-900);
+  margin-bottom: 8px;
+}
+
+.auth-header p {
+  font-size: 14px;
+  color: var(--slate-500);
+}
+
+.auth-demo-box {
+  margin-top: 24px;
+  padding: 14px;
+  background: var(--slate-50);
+  border: 1px dashed var(--slate-300);
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  color: var(--slate-600);
+}
+=======
 /* ==============================================================================
    9. ACTIVITY DETAIL PAGE - TRANG CHI TIáº¾T HOáº T Äá»˜NG
    ============================================================================== */

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - UHL Active</title>
+    <meta name="description" content="Trang đăng nhập hệ thống Quản lý Hoạt động CLB Sinh viên Đại học Hạ Long.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+
+<body>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG (NAVBAR) -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo-wrapper">
+                <div class="logo-icon">U</div>
+                <div class="logo-text">
+                    <span class="logo-title">UHL ACTIVE</span>
+                    <span class="logo-subtitle">CLB Sinh viên</span>
+                </div>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Trang chủ</a></li>
+                    <li><a href="/#activities" class="nav-link">Hoạt động</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/" class="btn btn-outline" style="padding: 6px 14px; font-size: 13.5px;">
+                    &larr; Về trang chủ
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. KHUNG ĐĂNG NHẬP (AUTH CARD) -->
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>ĐĂNG NHẬP</h1>
+                <p>Hệ thống Quản lý Hoạt động & Minh chứng CLB</p>
+            </div>
+
+            <!-- Khung hiển thị thông báo lỗi / thành công (kết nối với ui.js) -->
+            <div id="login-alert"></div>
+
+            <!-- Form đăng nhập chuẩn HTML5 validation -->
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="email" class="form-label">Địa chỉ Email sinh viên / Quản trị</label>
+                    <input type="email" id="email" name="email" class="form-control"
+                        placeholder="vd: sv@uhl.edu.vn hoặc admin@uhl.edu.vn" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Mật khẩu</label>
+                    <input type="password" id="password" name="password" class="form-control"
+                        placeholder="Nhập mật khẩu của bạn" required autocomplete="current-password">
+                </div>
+
+                <div
+                    style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+                    <label
+                        style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--slate-600);">
+                        <input type="checkbox" id="remember-me"> Ghi nhớ đăng nhập
+                    </label>
+                    <a href="#" style="color: var(--primary); font-weight: 500;"
+                        onclick="alert('Vui lòng liên hệ Quản trị viên CLB để được cấp lại mật khẩu!'); return false;">Quên
+                        mật khẩu?</a>
+                </div>
+
+                <button type="submit" id="btn-submit" class="btn btn-primary"
+                    style="width: 100%; padding: 12px; font-size: 15px; font-weight: 600;">
+                    Đăng nhập hệ thống
+                </button>
+            </form>
+
+            <!-- Hộp thông tin tài khoản demo cho thầy / người chấm -->
+            <div class="auth-demo-box">
+                <strong>💡 Gợi ý tài khoản demo hệ thống (Tuần 5):</strong>
+                <ul style="margin: 6px 0 0 16px; padding: 0;">
+                    <li><strong>Quản trị:</strong> <code>admin@clb.test</code></li>
+                    <li><strong>Thành viên:</strong> <code>sinhvien01@clb.test</code></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- 3. CHÂN TRANG (FOOTER) -->
+    <footer class="footer">
+        <div class="container footer-content"
+            style="text-align: center; justify-content: center; font-size: 13px; color: var(--slate-500);">
+            UHL ACTIVE · Bản quyền thuộc Câu lạc bộ Sinh viên Đại học Hạ Long
+        </div>
+    </footer>
+
+    <!-- Script xử lý trang đăng nhập (ES Module) -->
+    <script type="module" src="js/login.js"></script>
+</body>
+
+</html>
