@@ -1,113 +1,200 @@
+
 import { pool } from '../db.js';
 import { sendJson } from '../router.js';
 
 /**
- * 1. POST /api/activities/:id/registrations - Đăng ký tham gia hoạt động
- * Căn cứ: README dòng 361 & dòng 364
+ * Kiểm tra ID người dùng
+ */
+function validateUserId(req) {
+    const rawUserId = req.headers['x-user-id'] || '1';
+    const userId = Number(rawUserId);
+
+    if (!Number.isInteger(userId) || userId <= 0) {
+        return null;
+    }
+
+    return userId;
+}
+
+/**
+ * 1. POST /api/activities/:id/registrations
+ * Đăng ký tham gia hoạt động
  */
 export async function registerActivity(req, res, activityId) {
     try {
-        // Đọc User ID từ header X-User-Id theo đúng yêu cầu của Thầy (dòng 364)
-        const userId = parseInt(req.headers['x-user-id'] || '1', 10);
+        const userId = validateUserId(req);
 
-        // 1. Kiểm tra hoạt động có tồn tại và còn chỗ không
+        if (userId === null) {
+            return sendJson(res, 400, {
+                error: 'Mã người dùng không hợp lệ'
+            });
+        }
+
+        const id = Number(activityId);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return sendJson(res, 400, {
+                error: 'Mã hoạt động không hợp lệ'
+            });
+        }
+
+        // Kiểm tra hoạt động tồn tại và số chỗ còn lại
         const [actRows] = await pool.query(
-            `SELECT a.id, a.capacity, COUNT(r.id) as registered_count
-       FROM activities a
-       LEFT JOIN registrations r ON a.id = r.activity_id
-       WHERE a.id = ?
-       GROUP BY a.id`,
-            [activityId]
+            `SELECT a.id, a.capacity, COUNT(r.id) AS registered_count
+             FROM activities a
+             LEFT JOIN registrations r ON a.id = r.activity_id
+             WHERE a.id = ?
+             GROUP BY a.id`,
+            [id]
         );
 
         if (actRows.length === 0) {
-            return sendJson(res, 404, { error: 'Không tìm thấy hoạt động' });
+            return sendJson(res, 404, {
+                error: 'Không tìm thấy hoạt động'
+            });
         }
 
         const activity = actRows[0];
-        if (activity.registered_count >= activity.capacity) {
-            return sendJson(res, 409, { error: 'Hoạt động đã hết chỗ' }); // Tiêu chí README
+
+        // Kiểm tra hết chỗ
+        if (Number(activity.registered_count) >= Number(activity.capacity)) {
+            return sendJson(res, 409, {
+                error: 'Hoạt động đã hết chỗ'
+            });
         }
 
-        // 2. Chặn đăng ký trùng (Tiêu chí F2.2)
+        // Kiểm tra đăng ký trùng
         const [existing] = await pool.query(
             'SELECT id FROM registrations WHERE activity_id = ? AND user_id = ?',
-            [activityId, userId]
+            [id, userId]
         );
 
         if (existing.length > 0) {
-            return sendJson(res, 409, { error: 'Bạn đã đăng ký hoạt động này rồi' });
+            return sendJson(res, 409, {
+                error: 'Bạn đã đăng ký hoạt động này rồi'
+            });
         }
 
-        // 3. Ghi nhận đăng ký thành công
+        // Ghi nhận đăng ký
         const [result] = await pool.query(
             'INSERT INTO registrations (activity_id, user_id) VALUES (?, ?)',
-            [activityId, userId]
+            [id, userId]
         );
 
-        sendJson(res, 201, {
+        return sendJson(res, 201, {
             message: 'Đăng ký tham gia thành công',
-            registration_id: result.insertId,
+            registration_id: result.insertId
         });
+
     } catch (error) {
-        sendJson(res, 500, { error: 'Lỗi máy chủ khi đăng ký: ' + error.message });
+        console.error('Lỗi đăng ký hoạt động:', error);
+
+        return sendJson(res, 500, {
+            error: 'Lỗi máy chủ khi đăng ký hoạt động'
+        });
     }
 }
 
 /**
- * 2. DELETE /api/activities/:id/registrations/me - Huỷ đăng ký của chính mình
- * Căn cứ: README dòng 362
+ * 2. DELETE /api/activities/:id/registrations/me
+ * Hủy đăng ký
  */
 export async function cancelRegistration(req, res, activityId) {
     try {
-        const userId = parseInt(req.headers['x-user-id'] || '1', 10);
+        const userId = validateUserId(req);
+
+        if (userId === null) {
+            return sendJson(res, 400, {
+                error: 'Mã người dùng không hợp lệ'
+            });
+        }
+
+        const id = Number(activityId);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return sendJson(res, 400, {
+                error: 'Mã hoạt động không hợp lệ'
+            });
+        }
 
         const [result] = await pool.query(
             'DELETE FROM registrations WHERE activity_id = ? AND user_id = ?',
-            [activityId, userId]
+            [id, userId]
         );
 
         if (result.affectedRows === 0) {
-            return sendJson(res, 404, { error: 'Bạn chưa đăng ký hoạt động này nên không thể huỷ' });
+            return sendJson(res, 404, {
+                error: 'Bạn chưa đăng ký hoạt động này nên không thể hủy'
+            });
         }
 
-        sendJson(res, 200, { message: 'Huỷ đăng ký thành công' });
+        return sendJson(res, 200, {
+            message: 'Hủy đăng ký thành công'
+        });
+
     } catch (error) {
-        sendJson(res, 500, { error: 'Lỗi máy chủ khi huỷ đăng ký: ' + error.message });
+        console.error('Lỗi hủy đăng ký:', error);
+
+        return sendJson(res, 500, {
+            error: 'Lỗi máy chủ khi hủy đăng ký'
+        });
     }
 }
 
 /**
- * 3. GET /api/activities/:id/registrations - Danh sách người đã đăng ký
- * Căn cứ: README dòng 363
+ * 3. GET /api/activities/:id/registrations
+ * Danh sách người đăng ký
  */
 export async function getRegistrations(req, res, activityId) {
     try {
+        const id = Number(activityId);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return sendJson(res, 400, {
+                error: 'Mã hoạt động không hợp lệ'
+            });
+        }
+
         const [rows] = await pool.query(
-            `SELECT r.id, r.created_at, u.id as user_id, u.full_name, u.email
-       FROM registrations r
-       JOIN users u ON r.user_id = u.id
-       WHERE r.activity_id = ?
-       ORDER BY r.created_at ASC`,
-            [activityId]
+            `SELECT r.id, r.created_at, u.id AS user_id,
+                    u.full_name, u.email
+             FROM registrations r
+             JOIN users u ON r.user_id = u.id
+             WHERE r.activity_id = ?
+             ORDER BY r.created_at ASC`,
+            [id]
         );
 
-        sendJson(res, 200, { data: rows });
+        return sendJson(res, 200, {
+            data: rows
+        });
+
     } catch (error) {
-        sendJson(res, 500, { error: 'Lỗi máy chủ khi lấy danh sách: ' + error.message });
+        console.error('Lỗi lấy danh sách đăng ký:', error);
+
+        return sendJson(res, 500, {
+            error: 'Lỗi máy chủ khi lấy danh sách đăng ký'
+        });
     }
 }
 
 /**
- * 4. GET /api/registrations/me - Danh sách các hoạt động cá nhân tôi đã đăng ký
- * Đạt chuẩn chỉ tiêu >= 10 endpoint của Thầy và phục vụ giao diện Tuần 4
+ * 4. GET /api/registrations/me
+ * Danh sách hoạt động cá nhân đã đăng ký
  */
 export async function getMyRegistrations(req, res) {
     try {
-        const userId = parseInt(req.headers['x-user-id'] || '1', 10);
+        const userId = validateUserId(req);
+
+        if (userId === null) {
+            return sendJson(res, 400, {
+                error: 'Mã người dùng không hợp lệ'
+            });
+        }
 
         const [rows] = await pool.query(
-            `SELECT a.*, r.id as registration_id, r.created_at as registered_at
+            `SELECT a.*, r.id AS registration_id,
+                    r.created_at AS registered_at
              FROM registrations r
              JOIN activities a ON r.activity_id = a.id
              WHERE r.user_id = ?
@@ -115,8 +202,15 @@ export async function getMyRegistrations(req, res) {
             [userId]
         );
 
-        sendJson(res, 200, { data: rows });
+        return sendJson(res, 200, {
+            data: rows
+        });
+
     } catch (error) {
-        sendJson(res, 500, { error: 'Lỗi máy chủ khi lấy danh sách đăng ký cá nhân: ' + error.message });
+        console.error('Lỗi lấy danh sách đăng ký cá nhân:', error);
+
+        return sendJson(res, 500, {
+            error: 'Lỗi máy chủ khi lấy danh sách đăng ký cá nhân'
+        });
     }
 }
