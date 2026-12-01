@@ -1404,3 +1404,11 @@ body {
     padding: 20px;
   }
 }
+
+.btn-register.is-registered {
+  background: var(--danger);
+}
+
+.btn-register.is-registered:hover:not(:disabled) {
+  background: #dc2626;
+}
