@@ -3,7 +3,8 @@
  * Căn cứ: Bước 6 Tuần 2 (Gọi fetch('/api/health') và hiển thị kết quả)
  * Quy tắc an toàn: Không dùng innerHTML với dữ liệu động, dùng textContent chống XSS.
  */
-
+import { api } from './api.js';
+import { showLoading, showError, showEmpty, renderPagination } from './ui.js';
 // Hàm gọi API Health Check của máy chủ Node.js
 async function checkServerHealth() {
   const dotEl = document.getElementById('health-dot');
@@ -13,6 +14,8 @@ async function checkServerHealth() {
   const uptimeValEl = document.getElementById('metric-uptime');
   const timeValEl = document.getElementById('metric-time');
   const btnRefresh = document.getElementById('btn-refresh-health');
+
+
 
   // Đặt trạng thái đang tải (Loading state)
   if (statusTitleEl) statusTitleEl.textContent = 'Đang kiểm tra kết nối API...';
@@ -46,11 +49,11 @@ async function checkServerHealth() {
       dotEl.style.background = '';
     }
     if (pulseEl) pulseEl.style.display = 'block';
-    
+
     if (statusTitleEl) {
       statusTitleEl.textContent = 'Hệ thống máy chủ hoạt động tốt';
     }
-    
+
     if (statusDescEl) {
       statusDescEl.textContent = `${data.message || 'Node.js Web Server phản hồi 200 OK'} · Độ trễ: ${duration}ms`;
     }
@@ -80,11 +83,11 @@ async function checkServerHealth() {
       dotEl.style.background = '#ef4444';
     }
     if (pulseEl) pulseEl.style.display = 'none';
-    
+
     if (statusTitleEl) {
       statusTitleEl.textContent = 'Mất kết nối tới Server Node.js';
     }
-    
+
     if (statusDescEl) {
       statusDescEl.textContent = 'Không thể gọi GET /api/health. Hãy kiểm tra server đã chạy lệnh "npm run dev" chưa.';
     }
@@ -110,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btnRefresh.addEventListener('click', checkServerHealth);
   }
 
-  // 3. Xử lý tương tác các nút bộ lọc Thể loại (Mock UI)
+  // 3. Xử lý tương tác các nút bộ lọc Thể loại
   const pills = document.querySelectorAll('.pill-btn');
   pills.forEach((pill) => {
     pill.addEventListener('click', () => {
@@ -118,18 +121,18 @@ document.addEventListener('DOMContentLoaded', () => {
       pill.classList.add('active');
 
       const category = pill.getAttribute('data-category');
-      console.log(`Đang lọc theo danh mục: ${category}`);
-      
+      const keyword = category === 'all' ? '' : pill.textContent.trim();
+
       const searchInput = document.getElementById('search-input');
-      if (searchInput && category !== 'all') {
-        searchInput.value = pill.textContent.trim();
-      } else if (searchInput && category === 'all') {
-        searchInput.value = '';
+      if (searchInput) {
+        searchInput.value = keyword;
       }
+      updateUrlParams(keyword, 1);
+      loadActivities(keyword, 1);
     });
   });
 
-// ==========================================
+  // ==========================================
   // 4. XỬ LÝ DANH SÁCH HOẠT ĐỘNG, TÌM KIẾM & PHÂN TRANG ([FE-03])
   // ==========================================
   const searchBtn = document.getElementById('btn-search');
@@ -148,6 +151,26 @@ document.addEventListener('DOMContentLoaded', () => {
     { bg: 'linear-gradient(135deg, #fef08a, #fde047)', icon: '💡', tagClass: 'tag-tech', tagName: 'Sáng tạo' },
     { bg: 'linear-gradient(135deg, #fed7aa, #fdba74)', icon: '🎸', tagClass: 'tag-sports', tagName: 'Văn hóa' }
   ];
+
+  function getCardTheme(item, index) {
+    const title = (item.title || '').toLowerCase();
+    if (title.includes('học thuật') || title.includes('hội thảo') || title.includes('workshop')) {
+      return { bg: 'linear-gradient(135deg, #bae6fd, #7dd3fc)', icon: '💻', tagClass: 'tag-tech', tagName: 'Học thuật' };
+    }
+    if (title.includes('thể thao') || title.includes('bóng đá') || title.includes('cờ vua')) {
+      return { bg: 'linear-gradient(135deg, #a7f3d0, #6ee7b7)', icon: '⚽', tagClass: 'tag-sports', tagName: 'Thể thao' };
+    }
+    if (title.includes('tình nguyện') || title.includes('hiến máu') || title.includes('chủ nhật xanh')) {
+      return { bg: 'linear-gradient(135deg, #fecdd3, #fda4af)', icon: '🩸', tagClass: 'tag-volunteer', tagName: 'Tình nguyện' };
+    }
+    if (title.includes('văn hóa') || title.includes('nhạc') || title.includes('acoustic') || title.includes('dạ hội')) {
+      return { bg: 'linear-gradient(135deg, #fed7aa, #fdba74)', icon: '🎸', tagClass: 'tag-sports', tagName: 'Văn hóa' };
+    }
+    if (title.includes('kỹ năng') || title.includes('lãnh đạo') || title.includes('tư vấn') || title.includes('hướng nghiệp')) {
+      return { bg: 'linear-gradient(135deg, #fef08a, #fde047)', icon: '💡', tagClass: 'tag-tech', tagName: 'Kỹ năng' };
+    }
+    return cardThemes[index % cardThemes.length];
+  }
 
   function formatDateTime(startStr, endStr) {
     if (!startStr) return 'Đang cập nhật thời gian';
@@ -182,20 +205,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!activityGrid) return;
 
     // 1. Trạng thái Đang tải
-    activityGrid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: #64748b; font-size: 16px;">
-        ⏳ Đang tải danh sách hoạt động...
-      </div>
-    `;
-    if (paginationWrapper) paginationWrapper.innerHTML = '';
+    showLoading(activityGrid, 'Đang tải danh sách hoạt động...');
+    if (paginationWrapper) paginationWrapper.replaceChildren();
 
     try {
-      const response = await fetch(`/api/activities?q=${encodeURIComponent(q)}&page=${page}&limit=${LIMIT}`);
-      if (!response.ok) {
-        throw new Error(`Lỗi máy chủ (${response.status})`);
-      }
-
-      const { data: items, pagination } = await response.json();
+      const { data: items, pagination } = await api('GET', `/api/activities?q=${encodeURIComponent(q)}&page=${page}&limit=${LIMIT}`);
 
       if (sectionCount) {
         sectionCount.textContent = `Hiển thị ${items.length} / ${pagination.total} hoạt động`;
@@ -203,93 +217,133 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // 2. Trạng thái Không tìm thấy hoạt động nào
       if (items.length === 0) {
-        activityGrid.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: #64748b;">
-            <p style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">🔍 Không tìm thấy hoạt động nào</p>
-            <p>Không có hoạt động nào khớp với từ khóa "${q}". Vui lòng thử lại với từ khóa khác.</p>
-          </div>
-        `;
+        const emptyMsg = q
+          ? `Không tìm thấy hoạt động nào khớp với từ khóa "${q}". Vui lòng thử lại.`
+          : 'Hiện tại chưa có hoạt động nào trong hệ thống.';
+        showEmpty(activityGrid, emptyMsg);
         return;
       }
 
-      // Render danh sách thẻ Card
-      activityGrid.innerHTML = items.map((item, index) => {
-        const theme = cardThemes[index % cardThemes.length];
+      // Xóa nội dung cũ trong lưới hoạt động một cách an toàn
+      activityGrid.replaceChildren();
+
+      // Render từng thẻ Card bằng DOM an toàn (Triệt tiêu 100% nguy cơ XSS)
+      items.forEach((item, index) => {
+        const theme = getCardTheme(item, index);
         const timeStr = formatDateTime(item.start_at, item.end_at);
         const capacity = Number(item.capacity ?? 0);
         const remaining = Number(item.remaining_seats ?? Math.max(0, capacity - Number(item.registered_count ?? 0)));
 
-        return `
-          <article class="activity-card" style="cursor: pointer;" onclick="window.location.href='activity.html?id=${item.id}'">
-            <div class="card-img-wrapper" style="background: ${theme.bg};">
-              <div style="font-size: 60px; text-align: center; line-height: 180px;">${theme.icon}</div>
-              <span class="card-badge ${theme.tagClass}">${item.category || theme.tagName}</span>
-            </div>
-            <div class="card-body">
-              <h3 class="card-title">${item.title}</h3>
-              <div class="card-meta-list">
-                <div class="meta-item">
-                  <span class="meta-icon">📍</span>
-                  <span>${item.location || 'Đang cập nhật địa điểm'}</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-icon">⏰</span>
-                  <span>${timeStr}</span>
-                </div>
-              </div>
-              <div class="card-footer">
-                <div class="capacity-badge">
-                  <span>👥</span>
-                  <span>Còn ${remaining} / ${capacity} chỗ</span>
-                </div>
-                <a href="activity.html?id=${item.id}" class="btn-detail-link" onclick="event.stopPropagation()">Xem chi tiết &rarr;</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+        // 1. Thẻ article bọc ngoài
+        const card = document.createElement('article');
+        card.className = 'activity-card';
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => {
+          window.location.href = `activity.html?id=${item.id}`;
+        });
 
-      renderPagination(q, pagination.page, pagination.totalPages);
+        // 2. Banner và Icon phía trên
+        const imgWrapper = document.createElement('div');
+        imgWrapper.className = 'card-img-wrapper';
+        imgWrapper.style.background = theme.bg;
 
-    } catch (error) {
-      // 3. Trạng thái Lỗi
-      console.error('Lỗi tải danh sách hoạt động:', error);
-      if (sectionCount) sectionCount.textContent = 'Lỗi tải dữ liệu';
-      activityGrid.innerHTML = `
-        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: #ef4444;">
-          <p style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">⚠️ Đã xảy ra lỗi khi tải dữ liệu</p>
-          <p>${error.message || 'Không thể kết nối đến máy chủ. Vui lòng thử lại sau.'}</p>
-        </div>
-      `;
-    }
-  }
+        const iconEl = document.createElement('div');
+        iconEl.style.fontSize = '60px';
+        iconEl.style.textAlign = 'center';
+        iconEl.style.lineHeight = '180px';
+        iconEl.textContent = theme.icon;
 
-  function renderPagination(q, currentPage, totalPages) {
-    if (!paginationWrapper || totalPages <= 1) {
-      if (paginationWrapper) paginationWrapper.innerHTML = '';
-      return;
-    }
+        const badge = document.createElement('span');
+        badge.className = `card-badge ${theme.tagClass}`;
+        badge.textContent = item.category || theme.tagName;
 
-    let html = `<button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="Trang trước">&larr;</button>`;
+        imgWrapper.appendChild(iconEl);
+        imgWrapper.appendChild(badge);
+        card.appendChild(imgWrapper);
 
-    for (let i = 1; i <= totalPages; i++) {
-      html += `<button type="button" class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
-    }
+        // 3. Phần thân Card
+        const cardBody = document.createElement('div');
+        cardBody.className = 'card-body';
 
-    html += `<button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="Trang tiếp theo">&rarr;</button>`;
+        // Tiêu đề hoạt động (DÙNG textContent CHỐNG XSS)
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'card-title';
+        titleEl.textContent = item.title;
+        cardBody.appendChild(titleEl);
 
-    paginationWrapper.innerHTML = html;
+        // Danh sách thông tin (Địa điểm, Thời gian)
+        const metaList = document.createElement('div');
+        metaList.className = 'card-meta-list';
 
-    paginationWrapper.querySelectorAll('.page-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (btn.disabled) return;
-        const targetPage = Number(btn.getAttribute('data-page'));
-        if (targetPage && targetPage !== currentPage) {
-          updateUrlParams(q, targetPage);
-          loadActivities(q, targetPage);
+        // Thông tin địa điểm
+        const locItem = document.createElement('div');
+        locItem.className = 'meta-item';
+        const locIcon = document.createElement('span');
+        locIcon.className = 'meta-icon';
+        locIcon.textContent = '📍 ';
+        const locText = document.createElement('span');
+        locText.textContent = item.location || 'Đang cập nhật địa điểm';
+        locItem.appendChild(locIcon);
+        locItem.appendChild(locText);
+        metaList.appendChild(locItem);
+
+        // Thông tin thời gian
+        const timeItem = document.createElement('div');
+        timeItem.className = 'meta-item';
+        const timeIcon = document.createElement('span');
+        timeIcon.className = 'meta-icon';
+        timeIcon.textContent = '⏰ ';
+        const timeText = document.createElement('span');
+        timeText.textContent = timeStr;
+        timeItem.appendChild(timeIcon);
+        timeItem.appendChild(timeText);
+        metaList.appendChild(timeItem);
+
+        cardBody.appendChild(metaList);
+
+        // 4. Phần chân Card (Số chỗ và nút Xem chi tiết)
+        const cardFooter = document.createElement('div');
+        cardFooter.className = 'card-footer';
+
+        const capBadge = document.createElement('div');
+        capBadge.className = 'capacity-badge';
+        const capIcon = document.createElement('span');
+        capIcon.textContent = '👥 ';
+        const capText = document.createElement('span');
+        capText.textContent = `Còn ${remaining} / ${capacity} chỗ`;
+        capBadge.appendChild(capIcon);
+        capBadge.appendChild(capText);
+
+        const detailLink = document.createElement('a');
+        detailLink.href = `activity.html?id=${item.id}`;
+        detailLink.className = 'btn-detail-link';
+        detailLink.textContent = 'Xem chi tiết →';
+        detailLink.addEventListener('click', (e) => e.stopPropagation());
+
+        cardFooter.appendChild(capBadge);
+        cardFooter.appendChild(detailLink);
+        cardBody.appendChild(cardFooter);
+
+        // Gắn card vào lưới giao diện
+        card.appendChild(cardBody);
+        activityGrid.appendChild(card);
+      });
+
+      // Vẽ thanh phân trang bằng hàm dùng chung từ ui.js
+      renderPagination(paginationWrapper, {
+        currentPage: pagination.page,
+        totalPages: pagination.totalPages,
+        onPageChange: (newPage) => {
+          updateUrlParams(q, newPage);
+          loadActivities(q, newPage);
         }
       });
-    });
+
+    } catch (error) {
+      console.error('Lỗi tải danh sách hoạt động:', error);
+      if (sectionCount) sectionCount.textContent = 'Lỗi tải dữ liệu';
+      showError(activityGrid, error.message || 'Không thể kết nối đến máy chủ. Vui lòng thử lại sau.');
+    }
   }
 
   if (searchBtn && searchInput) {

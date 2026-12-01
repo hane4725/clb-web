@@ -1,4 +1,4 @@
-/* ==============================================================================
+﻿/* ==============================================================================
    UHL ACTIVE - Modern CSS Design System (Sprint 2 - Tuần 2)
    Căn cứ: Mẫu thiết kế Lan Frontend & Chuẩn Vanilla CSS không framework
    ============================================================================== */
@@ -11,10 +11,10 @@
   --primary-hover: #0369a1;
   --primary-light: #e0f2fe;
   --primary-50: #f0f9ff;
-  
+
   --secondary: #0ea5e9;
   --accent: #38bdf8;
-  
+
   --slate-900: #0f172a;
   --slate-800: #1e293b;
   --slate-700: #334155;
@@ -25,37 +25,39 @@
   --slate-200: #e2e8f0;
   --slate-100: #f1f5f9;
   --slate-50: #f8fafc;
-  
+
   --success: #10b981;
   --success-bg: #ecfdf5;
   --warning: #f59e0b;
   --warning-bg: #fffbeb;
   --danger: #ef4444;
   --danger-bg: #fef2f2;
-  
+
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  
+
   /* Layout & Spacing */
   --container-max: 1200px;
   --radius-xl: 20px;
   --radius-lg: 14px;
   --radius-md: 10px;
   --radius-sm: 6px;
-  
+
   /* Shadows */
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-sm: 0 2px 4px 0 rgb(0 0 0 / 0.06);
   --shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.08);
   --shadow-lg: 0 12px 24px -4px rgb(15 23 42 / 0.1);
   --shadow-card: 0 10px 30px -10px rgba(2, 132, 199, 0.12);
-  
+
   /* Transitions */
   --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Reset & Base */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -159,7 +161,8 @@ body {
   transition: var(--transition);
 }
 
-.nav-link:hover, .nav-link.active {
+.nav-link:hover,
+.nav-link.active {
   color: var(--primary);
 }
 
@@ -336,8 +339,17 @@ body {
 }
 
 @keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 0.4; }
-  50% { transform: scale(1.6); opacity: 0; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
 }
 
 .health-title-group h3 {
@@ -1023,7 +1035,7 @@ body {
 }
 
 /* ==============================================================================
-   10. THÔNG BÁO (ALERT), LOADING & EMPTY STATE (README dòng 424 & 448)
+   10. THĂ”NG BĂO (ALERT), LOADING & EMPTY STATE (README dĂ²ng 424 & 448)
    ============================================================================== */
 .alert {
   padding: 12px 16px;
@@ -1079,10 +1091,329 @@ body {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 /* ==============================================================================
-   11. ADMIN LAYOUT (Sidebar + Main Content)
+   11. GIAO DIỆN ĐĂNG NHẬP (AUTH / LOGIN - README dòng 424 & 430)
+   ============================================================================== */
+.auth-wrapper {
+  min-height: calc(100vh - 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-md);
+}
+
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--slate-900);
+  margin-bottom: 8px;
+}
+
+.auth-header p {
+  font-size: 14px;
+  color: var(--slate-500);
+}
+
+.auth-demo-box {
+  margin-top: 24px;
+  padding: 14px;
+  background: var(--slate-50);
+  border: 1px dashed var(--slate-300);
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  color: var(--slate-600);
+}
+
+/* ==============================================================================
+   9. ACTIVITY DETAIL PAGE - TRANG CHI TIẾT HOẠT ĐỘNG
+   ============================================================================== */
+
+/* Đường dẫn điều hướng */
+.activity-detail-page {
+  padding-bottom: 48px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 24px 0;
+  font-size: 14px;
+  color: var(--slate-500);
+}
+
+.breadcrumb a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Khu vực tổng quan */
+.detail-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.detail-banner {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #bae6fd, #dbeafe);
+  border-radius: var(--radius-lg);
+}
+
+.detail-banner-icon {
+  font-size: 100px;
+}
+
+.detail-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+}
+
+.detail-category {
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--primary-50);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.detail-summary h1 {
+  margin: 0;
+  color: var(--slate-800);
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+.detail-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detail-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--slate-600);
+  font-size: 14px;
+}
+
+/* Nút đăng ký */
+.btn-register {
+  min-width: 180px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-register:hover:not(:disabled) {
+  filter: brightness(0.9);
+  transform: translateY(-2px);
+}
+
+.btn-register:disabled {
+  background: var(--slate-400);
+  cursor: not-allowed;
+}
+
+.registration-message {
+  margin: 0;
+  font-size: 14px;
+  color: var(--slate-600);
+}
+
+/* Khu vực nội dung bên dưới */
+.detail-content-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.detail-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detail-description,
+.detail-evidence,
+.detail-sidebar {
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+.detail-description h2,
+.detail-evidence h3,
+.detail-sidebar h2 {
+  margin: 0 0 20px;
+  color: var(--slate-800);
+  font-size: 20px;
+}
+
+.detail-description #activity-description {
+  color: var(--slate-600);
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.evidence-placeholder {
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--slate-50);
+  border: 1px dashed var(--slate-300);
+  border-radius: var(--radius-md);
+  color: var(--slate-500);
+}
+
+.evidence-placeholder span {
+  font-size: 32px;
+}
+
+.evidence-placeholder p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Bảng thông tin chi tiết */
+.detail-info-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.detail-info-item:first-child {
+  padding-top: 0;
+}
+
+.detail-info-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.detail-info-item span {
+  color: var(--slate-500);
+  font-size: 13px;
+}
+
+.detail-info-item strong {
+  color: var(--slate-800);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Thông báo lỗi */
+.detail-error {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md);
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+/* Responsive trang chi tiết */
+@media (max-width: 768px) {
+
+  .detail-hero,
+  .detail-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-hero {
+    padding: 18px;
+    gap: 22px;
+  }
+
+  .detail-banner {
+    min-height: 200px;
+  }
+
+  .detail-banner-icon {
+    font-size: 76px;
+  }
+
+  .detail-summary h1 {
+    font-size: 22px;
+  }
+
+  .detail-description,
+  .detail-evidence,
+  .detail-sidebar {
+    padding: 20px;
+  }
+}
+
+.btn-register.is-registered {
+  background: var(--danger);
+}
+
+.btn-register.is-registered:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+/* ==============================================================================
+   13. ADMIN LAYOUT (Sidebar + Main Content)
    ============================================================================== */
 .admin-layout {
   display: grid;
@@ -1138,6 +1469,7 @@ body {
 }
 
 .admin-card {
+  min-width: 0;
   background: #ffffff;
   border: 1px solid var(--slate-200);
   border-radius: var(--radius-xl);
@@ -1203,4 +1535,10 @@ body {
   margin-top: 16px;
   font-size: 13px;
   color: var(--slate-500);
+}
+
+@media (max-width: 640px) {
+  .admin-card {
+    padding: 20px 16px;
+  }
 }
