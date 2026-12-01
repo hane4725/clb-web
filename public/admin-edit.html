@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tạo / Sửa hoạt động - UHL ACTIVE</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo-wrapper">
+        <div class="logo-icon">U</div>
+        <div class="logo-text">
+          <span class="logo-title">UHL ACTIVE</span>
+          <span class="logo-subtitle">Quản trị CLB</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+          <li><a href="index.html#activities" class="nav-link">Hoạt động</a></li>
+          <li><a href="admin.html" class="nav-link active">Quản trị</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions" style="display: flex; align-items: center; gap: 10px;">
+        <span class="badge badge-primary">👤 Admin</span>
+        <a href="login.html" class="btn-login">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <ul class="admin-menu">
+        <li><a href="index.html" class="admin-menu-link">🏠 Trang chủ</a></li>
+        <li><a href="admin.html" class="admin-menu-link active">📅 Quản lý hoạt động</a></li>
+        <li><a href="admin-edit.html" class="admin-menu-link">➕ Tạo hoạt động mới</a></li>
+      </ul>
+    </aside>
+
+    <!-- Form Tạo/Sửa -->
+    <main class="admin-card">
+      <div class="admin-header">
+        <div>
+          <h1 class="admin-title" id="page-title">Tạo hoạt động mới</h1>
+          <p class="admin-subtitle" id="page-subtitle">Điền thông tin để công bố hoạt động cho thành viên CLB</p>
+        </div>
+      </div>
+
+      <!-- Khung hiển thị Loading hoặc Lỗi validate -->
+      <div id="form-alert"></div>
+
+      <form id="activity-form">
+        <div class="form-group">
+          <label class="form-label" for="title">Tên hoạt động *</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            class="form-control"
+            placeholder="Nhập tên hoạt động (tối thiểu 5 ký tự)"
+            minlength="5"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="description">Mô tả chi tiết</label>
+          <textarea
+            id="description"
+            name="description"
+            class="form-control"
+            rows="4"
+            placeholder="Nhập nội dung chi tiết hoạt động"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="location">Địa điểm *</label>
+          <input
+            type="text"
+            id="location"
+            name="location"
+            class="form-control"
+            placeholder="Nhập địa điểm tổ chức"
+            required
+          />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="start_time">Thời gian bắt đầu *</label>
+            <input
+              type="datetime-local"
+              id="start_time"
+              name="start_time"
+              class="form-control"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="end_time">Thời gian kết thúc *</label>
+            <input
+              type="datetime-local"
+              id="end_time"
+              name="end_time"
+              class="form-control"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="capacity">Số chỗ tối đa *</label>
+          <input
+            type="number"
+            id="capacity"
+            name="capacity"
+            class="form-control"
+            placeholder="Nhập số nguyên dương (>= 1)"
+            min="1"
+            step="1"
+            required
+          />
+        </div>
+
+        <div class="action-group" style="margin-top: 24px;">
+          <button type="submit" id="submit-btn" class="btn btn-primary">Lưu hoạt động</button>
+          <a href="admin.html" class="btn btn-secondary">Hủy</a>
+        </div>
+
+        <p class="admin-note">
+          * Trường bắt buộc. Ngày kết thúc phải sau ngày bắt đầu, số chỗ tối đa phải lớn hơn hoặc bằng 1.
+        </p>
+      </form>
+    </main>
+  </div>
+
+  <!-- Chân trang -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <span class="footer-brand">UHL ACTIVE</span> · Hệ thống Quản lý Hoạt động & Minh chứng CLB
+      </div>
+      <div>
+        Dự án Lab 6 tuần · Sprint 4 (Frontend Frameworkless)
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/admin-edit.js"></script>
+</body>
+</html>
