@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tạo / Sửa hoạt động - UHL ACTIVE</title>
   <link rel="stylesheet" href="./css/style.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
 </head>
 <body>
   <!-- Navbar -->
@@ -18,15 +20,17 @@
         </div>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="index.html" class="nav-link">Trang chủ</a></li>
-        <li><a href="admin.html" class="nav-link active">Hoạt động</a></li>
-        <li><a href="#" class="nav-link">Người dùng</a></li>
-        <li><a href="#" class="nav-link">Giới thiệu</a></li>
-      </ul>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+          <li><a href="index.html#activities" class="nav-link">Hoạt động</a></li>
+          <li><a href="admin.html" class="nav-link active">Quản trị</a></li>
+        </ul>
+      </nav>
 
-      <div class="nav-actions">
+      <div class="nav-actions" style="display: flex; align-items: center; gap: 10px;">
         <span class="badge badge-primary">👤 Admin</span>
+        <a href="login.html" class="btn-login">Đăng nhập</a>
       </div>
     </div>
   </header>
@@ -36,11 +40,9 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar">
       <ul class="admin-menu">
-        <li><a href="#" class="admin-menu-link">📊 Tổng quan</a></li>
-        <li><a href="admin.html" class="admin-menu-link active">📅 Hoạt động</a></li>
-        <li><a href="#" class="admin-menu-link">👥 Người dùng</a></li>
-        <li><a href="#" class="admin-menu-link">📄 Minh chứng</a></li>
-        <li><a href="#" class="admin-menu-link">⚙️ Cài đặt</a></li>
+        <li><a href="index.html" class="admin-menu-link">🏠 Trang chủ</a></li>
+        <li><a href="admin.html" class="admin-menu-link active">📅 Quản lý hoạt động</a></li>
+        <li><a href="admin-edit.html" class="admin-menu-link">➕ Tạo hoạt động mới</a></li>
       </ul>
     </aside>
 
@@ -143,118 +145,18 @@
     </main>
   </div>
 
-  <script type="module">
-    import { api } from './js/api.js';
-    import {
-      parseQueryParams,
-      validateActivityForm,
-      showLoading,
-      showError,
-      showToast
-    } from './js/ui.js';
+  <!-- Chân trang -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <span class="footer-brand">UHL ACTIVE</span> · Hệ thống Quản lý Hoạt động & Minh chứng CLB
+      </div>
+      <div>
+        Dự án Lab 6 tuần · Sprint 4 (Frontend Frameworkless)
+      </div>
+    </div>
+  </footer>
 
-    const { id } = parseQueryParams();
-    const isEditMode = Boolean(id);
-
-    const pageTitle = document.getElementById('page-title');
-    const pageSubtitle = document.getElementById('page-subtitle');
-    const formAlert = document.getElementById('form-alert');
-    const form = document.getElementById('activity-form');
-    const submitBtn = document.getElementById('submit-btn');
-
-    function toDateTimeLocalValue(isoString) {
-      if (!isoString) return '';
-      const d = new Date(isoString);
-      if (Number.isNaN(d.getTime())) return '';
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    }
-
-    // Tải dữ liệu cũ khi Sửa (đọc đúng start_at và end_at từ backend)
-    async function initEditMode() {
-      if (!isEditMode) return;
-
-      pageTitle.textContent = 'Chỉnh sửa hoạt động';
-      pageSubtitle.textContent = `Cập nhật thông tin cho hoạt động #${id}`;
-      form.style.display = 'none';
-      showLoading(formAlert, 'Đang tải thông tin hoạt động...');
-
-      try {
-        const item = await api('GET', `/api/activities/${id}`);
-
-        form.title.value = item.title || '';
-        form.description.value = item.description || '';
-        form.location.value = item.location || '';
-        form.start_time.value = toDateTimeLocalValue(item.start_at);
-        form.end_time.value = toDateTimeLocalValue(item.end_at);
-        form.capacity.value = item.capacity ?? '';
-
-        formAlert.replaceChildren();
-        form.style.display = 'block';
-      } catch (err) {
-        showError(formAlert, err.message || 'Không tìm thấy dữ liệu hoạt động.');
-      }
-    }
-
-    // Xử lý lưu form (POST hoặc PATCH)
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      formAlert.replaceChildren();
-
-      const rawData = {
-        title: form.title.value.trim(),
-        description: form.description.value.trim(),
-        location: form.location.value.trim(),
-        start_time: form.start_time.value,
-        end_time: form.end_time.value,
-        capacity: Number(form.capacity.value)
-      };
-
-      // Validate bằng hàm dùng chung trong ui.js
-      const { valid, errors } = validateActivityForm(rawData);
-      if (!rawData.location) {
-        errors.location = 'Vui lòng nhập địa điểm tổ chức.';
-      }
-
-      if (!valid || Object.keys(errors).length > 0) {
-        const firstErrorMsg = Object.values(errors)[0];
-        showError(formAlert, firstErrorMsg);
-        return;
-      }
-
-      // Đóng gói payload đúng tên cột start_at, end_at mà backend activities.js yêu cầu
-      const apiPayload = {
-        title: rawData.title,
-        description: rawData.description,
-        location: rawData.location,
-        start_at: rawData.start_time,
-        end_at: rawData.end_time,
-        capacity: rawData.capacity
-      };
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Đang lưu...';
-
-      try {
-        if (isEditMode) {
-          await api('PATCH', `/api/activities/${id}`, apiPayload);
-          showToast('Cập nhật hoạt động thành công!', 'success');
-        } else {
-          await api('POST', '/api/activities', apiPayload);
-          showToast('Tạo hoạt động mới thành công!', 'success');
-        }
-
-        setTimeout(() => {
-          window.location.href = 'admin.html';
-        }, 700);
-      } catch (err) {
-        showError(formAlert, err.message || 'Có lỗi xảy ra khi lưu hoạt động.');
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Lưu hoạt động';
-      }
-    });
-
-    initEditMode();
-  </script>
+  <script type="module" src="js/admin-edit.js"></script>
 </body>
 </html>

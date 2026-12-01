@@ -1,4 +1,4 @@
-﻿/* ==============================================================================
+/* ==============================================================================
    UHL ACTIVE - Modern CSS Design System (Sprint 2 - Tuần 2)
    Căn cứ: Mẫu thiết kế Lan Frontend & Chuẩn Vanilla CSS không framework
    ============================================================================== */
@@ -1508,6 +1508,34 @@ body {
   padding: 6px 12px;
   font-size: 13px;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.admin-search-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.admin-search-form .form-control {
+  flex: 1;
+  min-width: 200px;
+}
+
+.admin-card .table th,
+.admin-card .table td {
+  padding: 12px;
+}
+
+.admin-card .table th:nth-child(3),
+.admin-card .table td:nth-child(3),
+.admin-card .table th:nth-child(4),
+.admin-card .table td:nth-child(4),
+.admin-card .table th:nth-child(5),
+.admin-card .table td:nth-child(5) {
+  white-space: nowrap;
 }
 
 .btn-edit {
