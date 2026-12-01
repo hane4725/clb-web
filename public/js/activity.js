@@ -5,12 +5,21 @@
 
 const urlParams = new URLSearchParams(window.location.search);
 const activityId = urlParams.get('id');
-
+import { api } from './api.js';
+import {
+    showLoading,
+    showError,
+    showEmpty,
+    showToast,
+    formatDateTime,
+    formatRemainingSeats,
+} from './ui.js';
 
 // =====================================================
 // 2. LẤY CÁC PHẦN TỬ HTML
 // =====================================================
-
+const activityState = document.getElementById('activity-state');
+const activityContent = document.getElementById('activity-content');
 const activityTitle = document.getElementById('activity-title');
 const activityDescription = document.getElementById('activity-description');
 const activityError = document.getElementById('activity-error');
@@ -35,19 +44,38 @@ const activityRemaining = document.getElementById('activity-remaining');
 // 3. THÔNG TIN NGƯỜI DÙNG THỬ NGHIỆM
 // =====================================================
 
-const userId = '1';
 
 let daDangKy = false;
 let hoatDongHienTai = null;
 
 
 // =====================================================
-// 4. HÀM HIỂN THỊ LỖI
+// 4. HÀM HIỂN THỊ TRẠNG THÁI (LỖI / KHÔNG TÌM THẤY)
 // =====================================================
 
-function hienThiLoi(thongBao) {
-    activityError.hidden = false;
-    activityError.textContent = thongBao;
+function hienThiTrangThai(thongBao, isEmpty = false) {
+    if (activityContent) activityContent.hidden = true;
+    if (activityError) activityError.hidden = true;
+
+    if (activityState) {
+        if (isEmpty) {
+            showEmpty(activityState, thongBao);
+        } else {
+            showError(activityState, thongBao);
+        }
+
+        const backWrap = document.createElement('div');
+        backWrap.style.textAlign = 'center';
+        backWrap.style.marginTop = '16px';
+
+        const backLink = document.createElement('a');
+        backLink.href = 'index.html#activities';
+        backLink.className = 'btn btn-outline';
+        backLink.textContent = '← Quay lại danh sách hoạt động';
+
+        backWrap.appendChild(backLink);
+        activityState.appendChild(backWrap);
+    }
 
     if (registerButton) {
         registerButton.disabled = true;
@@ -55,132 +83,66 @@ function hienThiLoi(thongBao) {
     }
 }
 
-
 // =====================================================
-// 5. HÀM ĐỊNH DẠNG NGÀY GIỜ
+// 5. HÀM LẤY THÔNG TIN HOẠT ĐỘNG TỪ API
 // =====================================================
-
-function dinhDangNgayGio(ngayGio) {
-    if (!ngayGio) {
-        return 'Chưa cập nhật';
-    }
-
-    const date = new Date(ngayGio);
-
-    if (Number.isNaN(date.getTime())) {
-        return ngayGio;
-    }
-
-    return date.toLocaleString('vi-VN', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-    });
-}
-
-
-// =====================================================
-// 6. HÀM LẤY THÔNG TIN HOẠT ĐỘNG TỪ API
-// =====================================================
-
 async function layThongTinHoatDong() {
     try {
-        const response = await fetch(
+        const activity = await api(
+            'GET',
             `/api/activities/${encodeURIComponent(activityId)}`
         );
-
-        const activity = await response.json();
-
-        if (!response.ok) {
-            throw new Error(
-                activity.error || 'Không thể tải thông tin hoạt động.'
-            );
-        }
 
         hoatDongHienTai = activity;
 
         const capacity = Number(activity.capacity) || 0;
         const registeredCount = Number(activity.registered_count) || 0;
-
         const remainingSeats = Math.max(
             0,
             activity.remaining_seats !== null &&
-            activity.remaining_seats !== undefined
+                activity.remaining_seats !== undefined
                 ? Number(activity.remaining_seats)
                 : capacity - registeredCount
         );
 
-        activityTitle.textContent =
-            activity.title || 'Chưa có tên hoạt động';
+        activityTitle.textContent = activity.title || 'Chưa có tên hoạt động';
+        activityDescription.textContent = activity.description || 'Chưa có mô tả.';
+        activityCategory.textContent = activity.category || 'Hoạt động CLB';
+        activityLocation.textContent = activity.location || 'Chưa cập nhật';
 
-        activityDescription.textContent =
-            activity.description || 'Chưa có mô tả.';
+        activityStart.textContent = formatDateTime(activity.start_at) || 'Chưa cập nhật';
+        activityStartFull.textContent = formatDateTime(activity.start_at) || 'Chưa cập nhật';
+        activityEnd.textContent = formatDateTime(activity.end_at) || 'Chưa cập nhật';
 
-        activityCategory.textContent =
-            activity.category || 'Hoạt động CLB';
-
-        activityLocation.textContent =
-            activity.location || 'Chưa cập nhật';
-
-        activityStart.textContent =
-            dinhDangNgayGio(activity.start_at);
-
-        activityStartFull.textContent =
-            dinhDangNgayGio(activity.start_at);
-
-        activityEnd.textContent =
-            dinhDangNgayGio(activity.end_at);
-
-        activityCapacity.textContent = capacity;
+        activityCapacity.textContent = formatRemainingSeats(capacity, registeredCount);
         activityTotalCapacity.textContent = capacity;
         activityRegistered.textContent = registeredCount;
         activityRemaining.textContent = remainingSeats;
+        activityCreator.textContent = activity.created_by ?? 'Chưa cập nhật';
 
-        activityCreator.textContent =
-            activity.created_by ?? 'Chưa cập nhật';
+        if (activityState) activityState.replaceChildren();
+        if (activityContent) activityContent.hidden = false;
 
         return activity;
-
     } catch (error) {
-        hienThiLoi(error.message);
+        hienThiTrangThai(error.message, error.status === 404);
         console.error('Lỗi lấy thông tin hoạt động:', error);
-
         return null;
     }
 }
 
-
 // =====================================================
-// 7. HÀM KIỂM TRA TRẠNG THÁI ĐĂNG KÝ
+// 6. HÀM KIỂM TRA TRẠNG THÁI ĐĂNG KÝ
 // =====================================================
-
 async function kiemTraTrangThaiDangKy() {
     try {
-        const response = await fetch('/api/registrations/me', {
-            headers: {
-                'X-User-Id': userId
-            }
-        });
+        const result = await api('GET', '/api/registrations/me');
+        const list = Array.isArray(result?.data) ? result.data : [];
 
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(
-                result.error || 'Không thể kiểm tra đăng ký.'
-            );
-        }
-
-        daDangKy = result.data.some(
-            item => String(item.id) === String(activityId)
-        );
-
+        daDangKy = list.some(item => String(item.id) === String(activityId));
         capNhatNutDangKy();
-
     } catch (error) {
         console.error('Lỗi kiểm tra đăng ký:', error);
-
         registrationMessage.textContent = error.message;
         registerButton.disabled = true;
     }
@@ -205,7 +167,7 @@ function capNhatNutDangKy() {
     const remainingSeats = Math.max(
         0,
         hoatDongHienTai.remaining_seats !== null &&
-        hoatDongHienTai.remaining_seats !== undefined
+            hoatDongHienTai.remaining_seats !== undefined
             ? Number(hoatDongHienTai.remaining_seats)
             : capacity - registeredCount
     );
@@ -222,6 +184,7 @@ function capNhatNutDangKy() {
         registerButton.textContent = 'Đăng ký hoạt động';
         registerButton.disabled = false;
     }
+    registerButton.classList.toggle('is-registered', daDangKy);
 }
 
 
@@ -230,34 +193,7 @@ function capNhatNutDangKy() {
 // =====================================================
 
 async function dangKyHoatDong() {
-    const response = await fetch(
-        `/api/activities/${encodeURIComponent(activityId)}/registrations`,
-        {
-            method: 'POST',
-            headers: {
-                'X-User-Id': userId
-            }
-        }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-        const messages = {
-            400: 'Dữ liệu đăng ký không hợp lệ.',
-            404: 'Không tìm thấy hoạt động.',
-            409: result.error || 'Không thể đăng ký hoạt động này.',
-            500: 'Lỗi máy chủ. Vui lòng thử lại sau.'
-        };
-
-        throw new Error(
-            messages[response.status] ||
-            result.error ||
-            'Đăng ký hoạt động thất bại!'
-        );
-    }
-
-    return result;
+    return api('POST', `/api/activities/${encodeURIComponent(activityId)}/registrations`);
 }
 
 
@@ -266,37 +202,7 @@ async function dangKyHoatDong() {
 // =====================================================
 
 async function huyDangKyHoatDong() {
-    const response = await fetch(
-        `/api/activities/${encodeURIComponent(activityId)}/registrations/me`,
-        {
-            method: 'DELETE',
-            headers: {
-                'X-User-Id': userId
-            }
-        }
-    );
-
-    let result = {};
-
-    if (response.status !== 204) {
-        const text = await response.text();
-
-        if (text) {
-            try {
-                result = JSON.parse(text);
-            } catch {
-                result = {};
-            }
-        }
-    }
-
-    if (!response.ok) {
-        throw new Error(
-            result.error || 'Hủy đăng ký thất bại!'
-        );
-    }
-
-    return result;
+    return api('DELETE', `/api/activities/${encodeURIComponent(activityId)}/registrations/me`);
 }
 
 
@@ -314,6 +220,7 @@ registerButton.addEventListener('click', async function () {
 
             registrationMessage.textContent =
                 'Đăng ký hoạt động thành công!';
+            showToast('Đăng ký hoạt động thành công!', 'success');
 
             daDangKy = true;
 
@@ -322,6 +229,7 @@ registerButton.addEventListener('click', async function () {
 
             registrationMessage.textContent =
                 'Hủy đăng ký thành công!';
+            showToast('Hủy đăng ký thành công!', 'info');
 
             daDangKy = false;
         }
@@ -338,6 +246,7 @@ registerButton.addEventListener('click', async function () {
         console.error('Lỗi thao tác đăng ký:', error);
 
         registerButton.disabled = false;
+        showToast(error.message, 'danger');
     }
 });
 
@@ -349,18 +258,18 @@ registerButton.addEventListener('click', async function () {
 async function khoiTaoTrang() {
 
     if (!activityId || !/^\d+$/.test(activityId)) {
-        hienThiLoi('Mã hoạt động không hợp lệ!');
+        hienThiTrangThai('Mã hoạt động không hợp lệ!', true);
         return;
     }
+
+    if (activityContent) activityContent.hidden = true;
+    if (activityState) showLoading(activityState, 'Đang tải thông tin hoạt động...');
 
     registerButton.disabled = true;
     registerButton.textContent = 'Đang tải...';
 
     const activity = await layThongTinHoatDong();
-
-    if (!activity) {
-        return;
-    }
+    if (!activity) return;
 
     await kiemTraTrangThaiDangKy();
 }
