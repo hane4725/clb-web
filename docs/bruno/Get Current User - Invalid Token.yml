@@ -1,0 +1,63 @@
+info:
+  name: Get Current User - Invalid Token
+  type: http
+  seq: 19
+
+http:
+  method: GET
+  url: http://localhost:3000/api/auth/me
+  headers:
+    - name: Authorization
+      value: "\tBearer invalid_token"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  # Get Current User - Invalid Token API
+
+  ## 1. Description
+
+  Kiểm tra trường hợp thành viên gửi JWT token không hợp lệ khi truy cập thông tin tài khoản trong hệ thống UHL Active.
+
+  ## 2. Method
+
+  GET
+
+  ## 3. Endpoint
+
+  `/api/auth/me`
+
+  ## 4. Request Parameters
+
+  Không có.
+
+  ## 5. Request Headers
+
+  | Name | Value | Description |
+  | --- | --- | --- |
+  | `Authorization` | `Bearer invalid_token` | JWT token giả lập không hợp lệ |
+
+  ## 6. Request Body
+
+  Không có.
+
+  ## 7. Error Response
+
+  Status Code: `401 Unauthorized`
+
+  Hệ thống từ chối yêu cầu do JWT token không hợp lệ.
+
+  ## 8. Notes
+
+  - API được sử dụng để kiểm tra trường hợp truy cập bằng JWT token không hợp lệ.
+  - Request sử dụng giá trị token là `invalid_token`.
+  - Hệ thống thực hiện xác minh token nhưng không thể xác thực token được cung cấp.
+  - Hệ thống không trả về thông tin người dùng.
+  - `401 Unauthorized`: Thông tin xác thực không hợp lệ.
+  - `Authorization`: Header chứa thông tin xác thực của request.
