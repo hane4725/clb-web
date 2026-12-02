@@ -24,22 +24,23 @@ http://localhost:3000
 | 8 | DELETE | `/api/activities/:id/registrations/me` | Hủy đăng ký |
 | 9 | GET | `/api/activities/:id/registrations` | Lấy danh sách người đăng ký |
 | 10 | GET | `/api/registrations/me` | Lấy danh sách hoạt động cá nhân đã đăng ký |
+| 11 | POST | `/api/auth/login` | Đăng nhập và cấp JWT |
+| 12 | GET | `/api/auth/me` | Xác thực JWT và lấy thông tin người dùng |
 
 ### 2.1. Request Headers
-
-Các request được kiểm thử bằng Bruno với cấu hình No Auth, chưa sử dụng cơ chế xác thực thông qua Authorization.
+Các API hiện tại sử dụng các phương thức xác định người dùng khác nhau. Các API đăng ký vẫn sử dụng header `X-User-Id`, trong khi API xác thực người dùng sử dụng JWT thông qua header `Authorization`.
 
 | Header | Giá trị | Áp dụng |
 |---|---|---|
-| Content-Type | `application/json` | Request có gửi JSON Body |
-| X-User-Id | `1` | Đăng ký, hủy đăng ký và lấy danh sách đăng ký cá nhân |
-| Authorization | Không sử dụng | Các request hiện tại |
+| `Content-Type` | `application/json` | Các request có gửi JSON Body |
+| `X-User-Id` | `1` | Đăng ký, hủy đăng ký và lấy danh sách đăng ký cá nhân |
+| `Authorization` | `Bearer JWT_TOKEN` | API `GET /api/auth/me` |                                         |
 
 **Lưu ý:**
-
-- `X-User-Id` được Backend sử dụng để xác định người dùng thực hiện thao tác.
-- Nếu không truyền `X-User-Id`, Backend mặc định sử dụng User ID là `1` đối với các chức năng đăng ký, hủy đăng ký và lấy danh sách đăng ký cá nhân.
-- `X-User-Id` hiện chỉ phục vụ việc xác định người dùng trong quá trình xử lý API, không thay thế cơ chế xác thực và phân quyền.
+- X-User-Id được Backend sử dụng để xác định người dùng trong các chức năng đăng ký, hủy đăng ký và lấy danh sách đăng ký cá nhân.
+- Nếu không truyền X-User-Id, Backend mặc định sử dụng User ID là 1 đối với các chức năng trên.
+- Authorization sử dụng JWT được cấp sau khi đăng nhập thành công, áp dụng cho API GET /api/auth/me.
+- Các API cũ vẫn sử dụng X-User-Id; việc bổ sung JWT chưa thay thế cơ chế này.
 - Đối với request GET, DELETE và POST không có Body, không cần khai báo Content-Type nếu không gửi dữ liệu.
 
 ### 2.2. Quy ước tham số
@@ -493,20 +494,105 @@ Các request sử dụng URL dạng:
 
 ### 4.3. Các nhóm trường hợp kiểm thử
 
-| Nhóm | Nội dung |
+| Nhóm kiểm thử | Nội dung |
 |---|---|
-| Thành công | Lấy danh sách, xem chi tiết, tạo, cập nhật, xóa, đăng ký, hủy đăng ký và lấy danh sách hoạt động cá nhân |
-| Thiếu dữ liệu | Tạo hoạt động khi thiếu trường bắt buộc |
-| Dữ liệu không hợp lệ | ID hoặc dữ liệu đầu vào sai |
-| Không tìm thấy | Truy cập hoạt động không tồn tại |
-| Trùng lặp | Đăng ký nhiều lần cùng một hoạt động |
-| Hết chỗ | Đăng ký hoạt động đã đủ số lượng người tham gia |
-| Chưa đăng ký | Hủy đăng ký khi người dùng chưa đăng ký hoạt động |
-| Lỗi server | Kiểm tra trường hợp server phát sinh lỗi |
+| Thành công | Kiểm tra lấy danh sách, xem chi tiết, tạo, cập nhật và xóa hoạt động |
+| Đăng ký hoạt động | Kiểm tra đăng ký, hủy đăng ký và lấy danh sách người đăng ký |
+| Đăng nhập thành công | Đăng nhập bằng email và mật khẩu hợp lệ, nhận JWT |
+| Xác thực thành công | Gửi JWT hợp lệ để lấy thông tin người dùng |
+| Xác thực thất bại | Đăng nhập với email hoặc mật khẩu không chính xác |
+| Token không hợp lệ | Gửi request thiếu token, token sai hoặc token hết hạn |
+| Dữ liệu không hợp lệ | Kiểm tra các trường hợp thiếu dữ liệu hoặc sai định dạng |
+| Không tìm thấy | Kiểm tra truy cập hoạt động hoặc tài khoản không tồn tại |
 
----
+## 5. Authentication API
 
-## 5. Ghi chú
+Hai API dưới đây hỗ trợ xác thực người dùng bằng JSON Web Token (JWT).
+
+### 5.1. Login API
+
+**Description:** Xác thực tài khoản bằng email và mật khẩu. Nếu thông tin hợp lệ, hệ thống cấp JWT. Token hiện được sử dụng tại API `GET /api/auth/me` để xác minh người dùng.
+
+- **Method:** `POST`
+- **Endpoint:** `/api/auth/login`
+- **Header:** `Content-Type: application/json`
+
+**Request Body:**
+
+| Parameter | Type | Description |
+|---|---|---|
+| email | string | Email tài khoản |
+| password | string | Mật khẩu tài khoản |
+
+**Ví dụ Request Body:**
+
+```json
+{
+  "email": "admin@clb.test",
+  "password": "123456"
+}
+```
+
+**Success Response (200 OK):**
+
+```json
+{
+  "message": "Đăng nhập thành công",
+  "token": "JWT_TOKEN",
+  "user": {
+    "id": 1,
+    "email": "admin@clb.test",
+    "full_name": "Tên người dùng",
+    "role": "ADMIN"
+  }
+}
+```
+
+**Error Response:**
+
+- `400 Bad Request`: Email hoặc mật khẩu không hợp lệ.
+- `401 Unauthorized`: Email hoặc mật khẩu không chính xác.
+- `500 Internal Server Error`: Máy chủ chưa được cấu hình `JWT_SECRET` hoặc xảy ra lỗi xử lý.
+
+**Lưu ý:** `JWT_TOKEN` là giá trị minh họa. Khi kiểm thử, cần sử dụng token thực tế nhận được từ Response.
+
+### 5.2. Get Current User API
+
+**Description:** Xác minh JWT được gửi lên và lấy thông tin tài khoản tương ứng với token.
+
+- **Method:** `GET`
+- **Endpoint:** `/api/auth/me`
+- **Header:**
+
+| Key | Value |
+|---|---|
+| Authorization | `Bearer JWT_TOKEN` |
+
+**Request Parameters:** Không có.
+
+**Request Body:** Không có.
+
+**Success Response (200 OK):**
+
+```json
+{
+  "user": {
+    "id": 1,
+    "email": "admin@clb.test",
+    "full_name": "Tên người dùng",
+    "role": "ADMIN"
+  }
+}
+```
+
+**Error Response:**
+
+- `401 Unauthorized`: Thiếu token, token không hợp lệ, đã hết hạn hoặc tài khoản không còn tồn tại.
+- `500 Internal Server Error`: Máy chủ chưa được cấu hình `JWT_SECRET` hoặc xảy ra lỗi xử lý.
+
+**Lưu ý:** Token phải được gửi theo định dạng `Bearer <token>`. Không gửi mật khẩu hoặc `password_hash` trong request này.
+
+## 6. Ghi chú
 
 - Các API trong tài liệu được sử dụng để kiểm thử bằng Bruno.
 - Base URL trong môi trường phát triển là `http://localhost:3000`.
@@ -515,3 +601,11 @@ Các request sử dụng URL dạng:
 - Các mã HTTP chưa được xác minh cần được kiểm thử bổ sung trước khi xem là kết quả nghiệm thu.
 - Header `X-User-Id` được sử dụng trong các chức năng đăng ký, hủy đăng ký và lấy danh sách đăng ký cá nhân.
 - Tài liệu được sử dụng làm căn cứ tham khảo khi Frontend tích hợp API trong Tuần 4.
+
+### 6.1. Phạm vi áp dụng xác thực
+
+| Nội dung | Mô tả |
+|---|---|
+| API xác thực JWT | `GET /api/auth/me` sử dụng JWT để xác minh token và lấy thông tin người dùng hiện tại. |
+| API đăng ký hoạt động | Các API đăng ký, hủy đăng ký và lấy danh sách đăng ký cá nhân vẫn sử dụng header `X-User-Id`. |
+| Phạm vi triển khai | JWT hiện mới được triển khai cho API xác thực người dùng, chưa áp dụng cho toàn bộ hệ thống API. |

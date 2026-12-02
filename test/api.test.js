@@ -2,7 +2,7 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 
-const PORT = '8080';
+const PORT = '3001';
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 const DEFAULT_USER_ID = '1';
 
@@ -367,4 +367,101 @@ test('Kiểm thử lỗi [Sai kiểu dữ liệu]: POST /api/activities với ca
     const data = await res.json();
     assert.equal(data.error, 'Sức chứa (capacity) phải là số nguyên dương lớn hơn 0');
     t.diagnostic('-> 400 Bad Request: Dữ liệu capacity sai kiểu trả về 400 đúng chuẩn');
+});
+
+
+// ==================== KIỂM THỬ JWT ====================
+
+// API 11: Đăng nhập thành công
+test('API 11: POST /api/auth/login - Đăng nhập thành công', async (t) => {
+    const res = await fetch(`${BASE_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            email: 'admin@clb.test',
+            password: '123456',
+        }),
+    });
+
+    assert.equal(res.status, 200);
+
+    const data = await res.json();
+
+    assert.equal(data.message, 'Đăng nhập thành công');
+    assert.ok(typeof data.token === 'string' && data.token.length > 0);
+    assert.equal(data.user.email, 'admin@clb.test');
+    assert.equal(data.user.role, 'ADMIN');
+    assert.equal(Object.hasOwn(data.user, 'password_hash'), false);
+
+    t.diagnostic('-> 200 OK: Đăng nhập thành công và nhận JWT');
+});
+
+// API 12: Đăng nhập sai mật khẩu
+test('API 12: POST /api/auth/login - Từ chối mật khẩu sai', async (t) => {
+    const res = await fetch(`${BASE_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            email: 'admin@clb.test',
+            password: 'sai_mat_khau',
+        }),
+    });
+
+    assert.equal(res.status, 401);
+
+    const data = await res.json();
+    assert.equal(data.error, 'Email hoặc mật khẩu không chính xác');
+
+    t.diagnostic('-> 401 Unauthorized: Từ chối mật khẩu sai');
+});
+
+// API 13: Lấy thông tin người dùng bằng JWT hợp lệ
+test('API 13: GET /api/auth/me - Xác thực JWT hợp lệ', async (t) => {
+    // Đăng nhập trước để lấy token
+    const loginRes = await fetch(`${BASE_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            email: 'admin@clb.test',
+            password: '123456',
+        }),
+    });
+
+    assert.equal(loginRes.status, 200);
+
+    const loginData = await loginRes.json();
+
+    // Dùng token để gọi API lấy thông tin cá nhân
+    const res = await fetch(`${BASE_URL}/api/auth/me`, {
+        method: 'GET',
+        headers: {
+            Authorization: `Bearer ${loginData.token}`,
+        },
+    });
+
+    assert.equal(res.status, 200);
+
+    const data = await res.json();
+    assert.equal(data.user.email, 'admin@clb.test');
+    assert.equal(data.user.role, 'ADMIN');
+    assert.equal(Object.hasOwn(data.user, 'password_hash'), false);
+
+    t.diagnostic('-> 200 OK: JWT hợp lệ, trả về thông tin người dùng');
+});
+
+// API 14: Từ chối JWT không hợp lệ
+test('API 14: GET /api/auth/me - Từ chối JWT không hợp lệ', async (t) => {
+    const res = await fetch(`${BASE_URL}/api/auth/me`, {
+        method: 'GET',
+        headers: {
+            Authorization: 'Bearer token_khong_hop_le',
+        },
+    });
+
+    assert.equal(res.status, 401);
+
+    const data = await res.json();
+    assert.equal(data.error, 'Token không hợp lệ hoặc đã hết hạn');
+
+    t.diagnostic('-> 401 Unauthorized: Từ chối JWT không hợp lệ');
 });

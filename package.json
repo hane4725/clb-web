@@ -20,6 +20,8 @@
   "author": "Nhom_uhloj",
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.24.6"
   }
 }
