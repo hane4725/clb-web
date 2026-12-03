@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý hoạt động - UHL ACTIVE</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo-wrapper">
+        <div class="logo-icon">U</div>
+        <div class="logo-text">
+          <span class="logo-title">UHL ACTIVE</span>
+          <span class="logo-subtitle">Quản trị CLB</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+          <li><a href="index.html#activities" class="nav-link">Hoạt động</a></li>
+          <li><a href="admin.html" class="nav-link active">Quản trị</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions" style="display: flex; align-items: center; gap: 10px;">
+        <span class="badge badge-primary">👤 Admin</span>
+        <a href="login.html" class="btn-login">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <ul class="admin-menu">
+        <li><a href="index.html" class="admin-menu-link">🏠 Trang chủ</a></li>
+        <li><a href="admin.html" class="admin-menu-link active">📅 Quản lý hoạt động</a></li>
+        <li><a href="admin-edit.html" class="admin-menu-link">➕ Tạo hoạt động mới</a></li>
+      </ul>
+    </aside>
+
+    <!-- Bảng quản lý -->
+    <main class="admin-card">
+      <div class="admin-header">
+        <div>
+          <h1 class="admin-title">Quản lý hoạt động</h1>
+          <p class="admin-subtitle">Danh sách tất cả hoạt động trong hệ thống</p>
+        </div>
+        <a href="admin-edit.html" class="btn btn-primary">+ Thêm mới</a>
+      </div>
+
+      <!-- Thanh tìm kiếm hoạt động -->
+      <form id="admin-search-form" class="admin-search-form" role="search">
+        <input
+          type="search"
+          id="admin-search-input"
+          class="form-control"
+          placeholder="Tìm theo tên hoạt động (vd: Hiến máu, Workshop...)"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">🔍 Tìm kiếm</button>
+        <button type="button" id="admin-search-reset" class="btn btn-secondary" hidden>Xóa lọc</button>
+      </form>
+
+      <!-- Khu vực hiển thị Loading / Lỗi / Trống từ ui.js -->
+      <div id="status-container"></div>
+
+      <!-- Bảng dữ liệu -->
+      <div class="table-wrapper" id="table-container" style="display: none;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Hoạt động</th>
+              <th>Thời gian tổ chức</th>
+              <th>Số người đăng ký</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="activities-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Phân trang -->
+      <div id="pagination-container" style="margin-top: 20px;"></div>
+
+      <p class="admin-note">* Chỉ ADMIN được phép tạo, sửa và xóa hoạt động.</p>
+    </main>
+  </div>
+
+  <!-- Chân trang -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <span class="footer-brand">UHL ACTIVE</span> · Hệ thống Quản lý Hoạt động & Minh chứng CLB
+      </div>
+      <div>
+        Dự án Lab 6 tuần · Sprint 4 (Frontend Frameworkless)
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
