@@ -22,6 +22,14 @@ settings:
   maxRedirects: 5
   forwardAuthorizationHeader: false
 
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 200 && res.body && res.body.token) {
+          bru.setVar("token", res.body.token);
+        }
+
 docs: |-
   # Login API
 

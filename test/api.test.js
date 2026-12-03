@@ -207,7 +207,7 @@ test('API 8: DELETE /api/activities/:id/registrations/me - Hủy đăng ký', as
 
     if (res.status === 200) {
         const data = await res.json();
-        assert.equal(data.message, 'Huỷ đăng ký thành công');
+        assert.equal(data.message, 'Hủy đăng ký thành công');
         t.diagnostic('-> 200 OK: Hủy đăng ký thành công');
     } else if (res.status === 404) {
         t.diagnostic('-> 404 Not Found: Người dùng chưa đăng ký hoạt động');
@@ -464,4 +464,47 @@ test('API 14: GET /api/auth/me - Từ chối JWT không hợp lệ', async (t) =
     assert.equal(data.error, 'Token không hợp lệ hoặc đã hết hạn');
 
     t.diagnostic('-> 401 Unauthorized: Từ chối JWT không hợp lệ');
+});
+
+
+// API 15: Từ chối email không hợp lệ
+test('API 15: POST /api/auth/login - Từ chối email không hợp lệ', async (t) => {
+    const res = await fetch(`${BASE_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            email: 'email-khong-hop-le',
+            password: '123456',
+        }),
+    });
+
+    assert.equal(res.status, 400);
+
+    t.diagnostic('-> 400 Bad Request: Từ chối email không hợp lệ');
+});
+
+// API 16: Từ chối đăng nhập khi thiếu password
+test('API 16: POST /api/auth/login - Từ chối khi thiếu password', async (t) => {
+    const res = await fetch(`${BASE_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            email: 'admin@clb.test',
+        }),
+    });
+
+    assert.equal(res.status, 400);
+
+    t.diagnostic('-> 400 Bad Request: Từ chối khi thiếu password');
+});
+
+// API 17: Từ chối truy cập khi thiếu Authorization
+test('API 17: GET /api/auth/me - Từ chối khi thiếu Authorization', async (t) => {
+    const res = await fetch(`${BASE_URL}/api/auth/me`, {
+        method: 'GET',
+    });
+
+    assert.equal(res.status, 401);
+
+    t.diagnostic('-> 401 Unauthorized: Từ chối khi thiếu Authorization');
 });
