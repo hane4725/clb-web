@@ -5,6 +5,7 @@ import {
     updateActivity,
     deleteActivity,
 } from './routes/activities.js';
+
 import {
     registerActivity,
     cancelRegistration,
@@ -12,28 +13,38 @@ import {
     getMyRegistrations
 } from './routes/registrations.js';
 
+import {
+    login,
+    getMe
+} from './routes/auth.js';
+
 /**
- * 1. Đọc body JSON từ request, giới hạn kích thước 100 KB (README dòng 353)
+ * Đọc body JSON từ request
+ * Giới hạn kích thước 100 KB
  */
 export async function readJson(req) {
     return new Promise((resolve, reject) => {
         let body = '';
-        const MAX_SIZE = 100 * 1024; // 100 KB
+        const MAX_SIZE = 100 * 1024;
 
         req.on('data', (chunk) => {
             body += chunk;
+
             if (body.length > MAX_SIZE) {
-                const err = new Error('Payload too large (vượt quá 100 KB)');
+                const err = new Error('Payload too large');
                 err.status = 413;
                 reject(err);
+                req.destroy();
             }
         });
 
         req.on('end', () => {
-            if (!body.trim()) return resolve({});
+            if (!body.trim()) {
+                return resolve({});
+            }
+
             try {
-                const parsed = JSON.parse(body);
-                resolve(parsed);
+                resolve(JSON.parse(body));
             } catch {
                 const err = new Error('Dữ liệu JSON không hợp lệ');
                 err.status = 400;
@@ -41,54 +52,127 @@ export async function readJson(req) {
             }
         });
 
-        req.on('error', (err) => reject(err));
+        req.on('error', reject);
     });
 }
 
 /**
- * 2. Gửi phản hồi JSON đúng Header và HTTP status (README dòng 354)
+ * Gửi phản hồi JSON
  */
 export function sendJson(res, status, data) {
     res.writeHead(status, {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'no-store',
     });
+
     res.end(JSON.stringify(data));
 }
 
 /**
- * 3. Bảng định tuyến (Gợi ý của Thầy dòng 374-379)
+ * Bảng định tuyến API
  */
 const routes = [
-    // Cụm API Hoạt động (Activities)
-    { method: 'GET', pattern: /^\/api\/activities$/, handler: (req, res, { url }) => getActivities(req, res, url) },
-    { method: 'GET', pattern: /^\/api\/activities\/(\d+)$/, handler: (req, res, { params }) => getActivityById(req, res, params[0]) },
-    { method: 'POST', pattern: /^\/api\/activities$/, handler: (req, res) => createActivity(req, res) },
-    { method: 'PATCH', pattern: /^\/api\/activities\/(\d+)$/, handler: (req, res, { params }) => updateActivity(req, res, params[0]) },
-    { method: 'DELETE', pattern: /^\/api\/activities\/(\d+)$/, handler: (req, res, { params }) => deleteActivity(req, res, params[0]) },
-    // Cụm API Đăng ký (Registrations - README dòng 361-363)
-    { method: 'POST', pattern: /^\/api\/activities\/(\d+)\/registrations$/, handler: (req, res, { params }) => registerActivity(req, res, params[0]) },
-    { method: 'DELETE', pattern: /^\/api\/activities\/(\d+)\/registrations\/me$/, handler: (req, res, { params }) => cancelRegistration(req, res, params[0]) },
-    { method: 'GET', pattern: /^\/api\/activities\/(\d+)\/registrations$/, handler: (req, res, { params }) => getRegistrations(req, res, params[0]) },
-    { method: 'GET', pattern: /^\/api\/registrations\/me$/, handler: (req, res) => getMyRegistrations(req, res) },
+    // Activities
+    {
+        method: 'GET',
+        pattern: /^\/api\/activities$/,
+        handler: (req, res, { url }) =>
+            getActivities(req, res, url)
+    },
+    {
+        method: 'GET',
+        pattern: /^\/api\/activities\/(\d+)$/,
+        handler: (req, res, { params }) =>
+            getActivityById(req, res, params[0])
+    },
+    {
+        method: 'POST',
+        pattern: /^\/api\/activities$/,
+        handler: (req, res) =>
+            createActivity(req, res)
+    },
+    {
+        method: 'PATCH',
+        pattern: /^\/api\/activities\/(\d+)$/,
+        handler: (req, res, { params }) =>
+            updateActivity(req, res, params[0])
+    },
+    {
+        method: 'DELETE',
+        pattern: /^\/api\/activities\/(\d+)$/,
+        handler: (req, res, { params }) =>
+            deleteActivity(req, res, params[0])
+    },
+
+    // Registrations
+    {
+        method: 'POST',
+        pattern: /^\/api\/activities\/(\d+)\/registrations$/,
+        handler: (req, res, { params }) =>
+            registerActivity(req, res, params[0])
+    },
+    {
+        method: 'DELETE',
+        pattern: /^\/api\/activities\/(\d+)\/registrations\/me$/,
+        handler: (req, res, { params }) =>
+            cancelRegistration(req, res, params[0])
+    },
+    {
+        method: 'GET',
+        pattern: /^\/api\/activities\/(\d+)\/registrations$/,
+        handler: (req, res, { params }) =>
+            getRegistrations(req, res, params[0])
+    },
+    {
+        method: 'GET',
+        pattern: /^\/api\/registrations\/me$/,
+        handler: (req, res) =>
+            getMyRegistrations(req, res)
+    },
+
+    // Authentication
+    {
+        method: 'POST',
+        pattern: /^\/api\/auth\/login$/,
+        handler: (req, res) =>
+            login(req, res, { readJson, sendJson })
+    },
+    {
+        method: 'GET',
+        pattern: /^\/api\/auth\/me$/,
+        handler: (req, res) =>
+            getMe(req, res, { sendJson })
+    },
 ];
 
 /**
- * 4. Hàm điều phối API trung tâm (Gợi ý của Thầy dòng 381-388)
+ * Điều phối API trung tâm
  */
 export async function handleApi(req, res, url) {
     try {
-        for (const r of routes) {
-            const match = url.pathname.match(r.pattern);
-            if (req.method === r.method && match) {
-                return await r.handler(req, res, { url, params: match.slice(1) });
+        for (const route of routes) {
+            const match = url.pathname.match(route.pattern);
+
+            if (req.method === route.method && match) {
+                return await route.handler(req, res, {
+                    url,
+                    params: match.slice(1)
+                });
             }
         }
-        // Không khớp API nào -> Báo 404
-        sendJson(res, 404, { error: 'Không tìm thấy API' });
+
+        sendJson(res, 404, {
+            error: 'Không tìm thấy API'
+        });
     } catch (error) {
-        // Lỗi chưa bắt được -> Trả về 500 và ghi log, không làm sập server (README dòng 355)
-        console.error('❌ Lỗi xử lý API:', error);
-        sendJson(res, error.status || 500, { error: error.message || 'Lỗi máy chủ nội bộ' });
+        console.error('Lỗi xử lý API:', error);
+
+        if (!res.headersSent) {
+            sendJson(res, error.status || 500, {
+                error: error.status
+                    ? error.message
+                    : 'Lỗi máy chủ nội bộ'
+            });
+        }
     }
 }

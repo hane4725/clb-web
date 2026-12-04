@@ -1,0 +1,96 @@
+info:
+  name: "\tLogin"
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: http://localhost:3000/api/auth/login
+  body:
+    type: json
+    data: |-
+      {
+        "email": "admin@clb.test",
+        "password": "123456"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 200 && res.body && res.body.token) {
+          bru.setVar("token", res.body.token);
+        }
+
+docs: |-
+  # Login API
+
+  ## 1. Description
+
+  Kiểm tra chức năng đăng nhập của thành viên hoặc quản trị viên trong hệ thống UHL Active bằng email và mật khẩu.
+
+  ## 2. Method
+
+  POST
+
+  ## 3. Endpoint
+
+  `/api/auth/login`
+
+  ## 4. Request Parameters
+
+  Không có.
+
+  ## 5. Request Headers
+
+  | Name | Value | Description |
+  | --- | --- | --- |
+  | `Content-Type` | `application/json` | Định dạng dữ liệu gửi lên |
+
+  ## 6. Request Body
+
+  | Parameter | Type | Description |
+  | --- | --- | --- |
+  | `email` | string | Email tài khoản cần đăng nhập |
+  | `password` | string | Mật khẩu tài khoản |
+
+  Ví dụ:
+
+  ```
+  {
+    "email": "admin@clb.test",
+    "password": "123456"
+  }
+  ```
+
+  ## 7. Success Response
+
+  Status Code: `200 OK`
+
+  Trả về JWT token và thông tin người dùng đăng nhập thành công.
+
+  Thông tin người dùng không bao gồm trường `password_hash`.
+
+  ## 8. Error Response
+
+  Status Code: `401 Unauthorized`
+
+  Xảy ra khi email không tồn tại hoặc mật khẩu không chính xác.
+
+  ## 9. Notes
+
+  - API được sử dụng để xác thực tài khoản người dùng trong hệ thống UHL Active.
+  - Email và mật khẩu được gửi trong request body dưới định dạng JSON.
+  - Hệ thống sử dụng bcrypt để đối chiếu mật khẩu với mật khẩu đã được mã hóa trong cơ sở dữ liệu.
+  - Khi thông tin đăng nhập hợp lệ, hệ thống tạo JWT token.
+  - JWT token được sử dụng để xác thực người dùng khi truy cập các API yêu cầu đăng nhập.
+  - `200 OK`: Đăng nhập thành công.
+  - `401 Unauthorized`: Thông tin đăng nhập không hợp lệ.

@@ -3,7 +3,7 @@
 -- Mục đích: Dữ liệu mẫu ban đầu (≥ 20 users, ≥ 10 activities)
 -- Căn cứ: Mục 7 (DoD Tuần 2, dòng 332) & docs/yeu-cau.md
 -- Mật khẩu mặc định của mọi tài khoản: 123456 (đã băm bằng bcrypt)
--- Chuỗi băm bcrypt của '123456': $2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW
+-- Chuỗi băm bcrypt của '123456': $2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu
 -- ==============================================================================
 
 USE `clb`;
@@ -11,35 +11,35 @@ USE `clb`;
 -- 1. NẠP TÀI KHOẢN NGƯỜI DÙNG (25 users: 2 ADMIN + 23 MEMBER)
 INSERT INTO `users` (`id`, `email`, `full_name`, `password_hash`, `role`, `created_at`) VALUES
 -- Quản trị viên (ADMIN)
-(1, 'admin@clb.test', 'Vũ Duy Sơn (Giảng viên / Admin)', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'ADMIN', '2026-10-01 08:00:00'),
-(2, 'hane@clb.test', 'Nguyễn Đức Hane (PM)', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'ADMIN', '2026-10-01 08:30:00'),
+(1, 'admin@clb.test', 'Vũ Duy Sơn (Giảng viên / Admin)', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'ADMIN', '2026-10-01 08:00:00'),
+(2, 'hane@clb.test', 'Nguyễn Đức Hane (PM)', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'ADMIN', '2026-10-01 08:30:00'),
 
 -- Thành viên cốt cán nhóm dự án (MEMBER)
-(3, 'duc.be@clb.test', 'Trần Minh Đức (Backend Lead)', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-01 09:00:00'),
-(4, 'lan.fe@clb.test', 'Lê Thị Lan (Frontend Lead)', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-01 09:15:00'),
-(5, 'baoanh.test@clb.test', 'Phạm Bảo Anh (Tester & Support)', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-01 09:30:00'),
+(3, 'duc.be@clb.test', 'Trần Minh Đức (Backend Lead)', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-01 09:00:00'),
+(4, 'lan.fe@clb.test', 'Lê Thị Lan (Frontend Lead)', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-01 09:15:00'),
+(5, 'baoanh.test@clb.test', 'Phạm Bảo Anh (Tester & Support)', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-01 09:30:00'),
 
 -- 20 Thành viên câu lạc bộ (MEMBER)
-(6, 'sinhvien01@clb.test', 'Nguyễn Văn An', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:00:00'),
-(7, 'sinhvien02@clb.test', 'Trần Thị Bình', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:05:00'),
-(8, 'sinhvien03@clb.test', 'Lê Hoàng Cường', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:10:00'),
-(9, 'sinhvien04@clb.test', 'Phạm Thu Dung', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:15:00'),
-(10, 'sinhvien05@clb.test', 'Hoàng Minh Đức', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:20:00'),
-(11, 'sinhvien06@clb.test', 'Vũ Hải Yến', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:25:00'),
-(12, 'sinhvien07@clb.test', 'Đặng Quốc Huy', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:30:00'),
-(13, 'sinhvien08@clb.test', 'Bùi Kim Ngân', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:35:00'),
-(14, 'sinhvien09@clb.test', 'Đỗ Thành Long', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:40:00'),
-(15, 'sinhvien10@clb.test', 'Ngô Phương Mai', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:45:00'),
-(16, 'sinhvien11@clb.test', 'Dương Tuấn Kiệt', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:50:00'),
-(17, 'sinhvien12@clb.test', 'Lý Ngọc Hân', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 10:55:00'),
-(18, 'sinhvien13@clb.test', 'Tạ Minh Khang', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 11:00:00'),
-(19, 'sinhvien14@clb.test', 'Phan Thanh Thảo', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 11:05:00'),
-(20, 'sinhvien15@clb.test', 'Mai Văn Nam', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 11:10:00'),
-(21, 'sinhvien16@clb.test', 'Trịnh Bích Ngọc', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 11:15:00'),
-(22, 'sinhvien17@clb.test', 'Hồ Quang Dũng', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 11:20:00'),
-(23, 'sinhvien18@clb.test', 'Lưu Hồng Ánh', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 11:25:00'),
-(24, 'sinhvien19@clb.test', 'Cao Văn Tiến', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 11:30:00'),
-(25, 'sinhvien20@clb.test', 'Đoàn Mai Linh', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'MEMBER', '2026-10-02 11:35:00');
+(6, 'sinhvien01@clb.test', 'Nguyễn Văn An', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:00:00'),
+(7, 'sinhvien02@clb.test', 'Trần Thị Bình', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:05:00'),
+(8, 'sinhvien03@clb.test', 'Lê Hoàng Cường', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:10:00'),
+(9, 'sinhvien04@clb.test', 'Phạm Thu Dung', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:15:00'),
+(10, 'sinhvien05@clb.test', 'Hoàng Minh Đức', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:20:00'),
+(11, 'sinhvien06@clb.test', 'Vũ Hải Yến', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:25:00'),
+(12, 'sinhvien07@clb.test', 'Đặng Quốc Huy', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:30:00'),
+(13, 'sinhvien08@clb.test', 'Bùi Kim Ngân', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:35:00'),
+(14, 'sinhvien09@clb.test', 'Đỗ Thành Long', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:40:00'),
+(15, 'sinhvien10@clb.test', 'Ngô Phương Mai', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:45:00'),
+(16, 'sinhvien11@clb.test', 'Dương Tuấn Kiệt', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:50:00'),
+(17, 'sinhvien12@clb.test', 'Lý Ngọc Hân', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 10:55:00'),
+(18, 'sinhvien13@clb.test', 'Tạ Minh Khang', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 11:00:00'),
+(19, 'sinhvien14@clb.test', 'Phan Thanh Thảo', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 11:05:00'),
+(20, 'sinhvien15@clb.test', 'Mai Văn Nam', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 11:10:00'),
+(21, 'sinhvien16@clb.test', 'Trịnh Bích Ngọc', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 11:15:00'),
+(22, 'sinhvien17@clb.test', 'Hồ Quang Dũng', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 11:20:00'),
+(23, 'sinhvien18@clb.test', 'Lưu Hồng Ánh', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 11:25:00'),
+(24, 'sinhvien19@clb.test', 'Cao Văn Tiến', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 11:30:00'),
+(25, 'sinhvien20@clb.test', 'Đoàn Mai Linh', '$2b$10$WKjF8DEe.ctHSSVZbOUi.ehzfovSMG.h83E.Etzg4B4lbM6bf2PQu', 'MEMBER', '2026-10-02 11:35:00');
 
 -- 2. NẠP HOẠT ĐỘNG CLB (12 activities: đủ thể loại, phục vụ test tìm kiếm & hết chỗ)
 INSERT INTO `activities` (`id`, `title`, `description`, `location`, `start_at`, `end_at`, `capacity`, `created_by`, `created_at`) VALUES

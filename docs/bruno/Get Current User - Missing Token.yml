@@ -1,0 +1,58 @@
+info:
+  name: Get Current User - Missing Token
+  type: http
+  seq: 20
+
+http:
+  method: GET
+  url: http://localhost:3000/api/auth/me
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  # Get Current User - Missing Token API
+
+  ## 1. Description
+
+  Kiểm tra trường hợp thành viên truy cập thông tin tài khoản nhưng không cung cấp JWT token trong hệ thống UHL Active.
+
+  ## 2. Method
+
+  GET
+
+  ## 3. Endpoint
+
+  `/api/auth/me`
+
+  ## 4. Request Parameters
+
+  Không có.
+
+  ## 5. Request Headers
+
+  Không có.
+
+  ## 6. Request Body
+
+  Không có.
+
+  ## 7. Error Response
+
+  Status Code: `401 Unauthorized`
+
+  Hệ thống từ chối yêu cầu do không nhận được thông tin xác thực.
+
+  ## 8. Notes
+
+  - API được sử dụng để kiểm tra trường hợp request không cung cấp JWT token.
+  - Request không gửi header `Authorization`.
+  - Hệ thống không thể xác thực người dùng khi thiếu token.
+  - Hệ thống không trả về thông tin tài khoản.
+  - `401 Unauthorized`: Không có thông tin xác thực hợp lệ.
+  - Người dùng cần đăng nhập để nhận JWT token trước khi truy cập API này.
