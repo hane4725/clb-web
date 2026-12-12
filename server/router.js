@@ -18,6 +18,8 @@ import {
     getMe
 } from './routes/auth.js';
 
+import { requireAuth } from './routes/auth.js';
+
 /**
  * Đọc body JSON từ request
  * Giới hạn kích thước 100 KB
@@ -88,46 +90,46 @@ const routes = [
     {
         method: 'POST',
         pattern: /^\/api\/activities$/,
-        handler: (req, res) =>
-            createActivity(req, res)
+        handler: requireAuth('ADMIN')((req, res) =>
+            createActivity(req, res))
     },
     {
         method: 'PATCH',
         pattern: /^\/api\/activities\/(\d+)$/,
-        handler: (req, res, { params }) =>
-            updateActivity(req, res, params[0])
+        handler: requireAuth('ADMIN')((req, res, { params }) =>
+            updateActivity(req, res, params[0]))
     },
     {
         method: 'DELETE',
         pattern: /^\/api\/activities\/(\d+)$/,
-        handler: (req, res, { params }) =>
-            deleteActivity(req, res, params[0])
+        handler: requireAuth('ADMIN')((req, res, { params }) =>
+            deleteActivity(req, res, params[0]))
     },
 
     // Registrations
     {
         method: 'POST',
         pattern: /^\/api\/activities\/(\d+)\/registrations$/,
-        handler: (req, res, { params }) =>
-            registerActivity(req, res, params[0])
+        handler: requireAuth()((req, res, { params }) =>
+            registerActivity(req, res, params[0]))
     },
     {
         method: 'DELETE',
         pattern: /^\/api\/activities\/(\d+)\/registrations\/me$/,
-        handler: (req, res, { params }) =>
-            cancelRegistration(req, res, params[0])
+        handler: requireAuth()((req, res, { params }) =>
+            cancelRegistration(req, res, params[0]))
     },
     {
         method: 'GET',
         pattern: /^\/api\/activities\/(\d+)\/registrations$/,
-        handler: (req, res, { params }) =>
-            getRegistrations(req, res, params[0])
+        handler: requireAuth('ADMIN')((req, res, { params }) =>
+            getRegistrations(req, res, params[0]))
     },
     {
         method: 'GET',
         pattern: /^\/api\/registrations\/me$/,
-        handler: (req, res) =>
-            getMyRegistrations(req, res)
+        handler: requireAuth()((req, res) =>
+            getMyRegistrations(req, res))
     },
 
     // Authentication

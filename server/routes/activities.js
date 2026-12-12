@@ -83,7 +83,7 @@ export async function getActivityById(req, res, id) {
 export async function createActivity(req, res) {
     try {
         const body = await readJson(req);
-        const { title, description, location, start_at, end_at, capacity, created_by } = body;
+        const { title, description, location, start_at, end_at, capacity } = body;
 
         // 1. Kiểm tra dữ liệu bắt buộc
         if (!title || !location || !start_at || !end_at || capacity === undefined || capacity === null || capacity === '') {
@@ -98,7 +98,7 @@ export async function createActivity(req, res) {
         const [result] = await pool.query(
             `INSERT INTO activities (title, description, location, start_at, end_at, capacity, created_by)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-            [title, description || '', location, start_at, end_at, Number(capacity), created_by || 1]
+            [title, description || '', location, start_at, end_at, Number(capacity), req.user.id]
         );
 
         sendJson(res, 201, {

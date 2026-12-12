@@ -2,7 +2,57 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { pool } from '../db.js';
 import { isValidEmail } from '../utils.js';
+import { sendJson } from '../router.js';
 
+/**
+ * requireAuth()          -> chỉ cần đăng nhập
+ * requireAuth('ADMIN')   -> cần đúng vai trò
+ * Gắn req.user = { id, role } rồi gọi handler gốc.
+ */
+export function requireAuth(...allowedRoles) {
+    return (handler) => async (req, res, ...args) => {
+        const secret = process.env.JWT_SECRET;
+
+        if (!secret) {
+            return sendJson(res, 500, {
+                error: 'Máy chủ chưa được cấu hình JWT_SECRET'
+            });
+        }
+
+        const match = (req.headers.authorization || '').match(/^Bearer\s+(\S+)$/i);
+
+        if (!match) {
+            return sendJson(res, 401, {
+                error: 'Thiếu hoặc sai định dạng Bearer token'
+            });
+        }
+
+        let decoded;
+
+        try {
+            decoded = jwt.verify(match[1], secret);
+        } catch {
+            return sendJson(res, 401, {
+                error: 'Token không hợp lệ hoặc đã hết hạn'
+            });
+        }
+
+        const id = Number(decoded?.sub);
+
+        if (!Number.isInteger(id) || id <= 0 || !decoded.role) {
+            return sendJson(res, 401, { error: 'Token không hợp lệ' });
+        }
+
+        if (allowedRoles.length > 0 && !allowedRoles.includes(decoded.role)) {
+            return sendJson(res, 403, {
+                error: 'Bạn không có quyền truy cập tài nguyên này'
+            });
+        }
+
+        req.user = { id, role: decoded.role };
+        return handler(req, res, ...args);
+    };
+}
 /**
  * POST /api/auth/login
  * Đăng nhập và cấp JWT

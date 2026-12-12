@@ -5,16 +5,6 @@ import { sendJson } from '../router.js';
 /**
  * Kiểm tra ID người dùng
  */
-function validateUserId(req) {
-    const rawUserId = req.headers['x-user-id'] || '1';
-    const userId = Number(rawUserId);
-
-    if (!Number.isInteger(userId) || userId <= 0) {
-        return null;
-    }
-
-    return userId;
-}
 
 /**
  * 1. POST /api/activities/:id/registrations
@@ -22,13 +12,7 @@ function validateUserId(req) {
  */
 export async function registerActivity(req, res, activityId) {
     try {
-        const userId = validateUserId(req);
-
-        if (userId === null) {
-            return sendJson(res, 400, {
-                error: 'Mã người dùng không hợp lệ'
-            });
-        }
+        const userId = req.user.id;
 
         const id = Number(activityId);
 
@@ -101,13 +85,7 @@ export async function registerActivity(req, res, activityId) {
  */
 export async function cancelRegistration(req, res, activityId) {
     try {
-        const userId = validateUserId(req);
-
-        if (userId === null) {
-            return sendJson(res, 400, {
-                error: 'Mã người dùng không hợp lệ'
-            });
-        }
+        const userId = req.user.id;
 
         const id = Number(activityId);
 
@@ -184,13 +162,7 @@ export async function getRegistrations(req, res, activityId) {
  */
 export async function getMyRegistrations(req, res) {
     try {
-        const userId = validateUserId(req);
-
-        if (userId === null) {
-            return sendJson(res, 400, {
-                error: 'Mã người dùng không hợp lệ'
-            });
-        }
+        const userId = req.user.id;
 
         const [rows] = await pool.query(
             `SELECT a.*, r.id AS registration_id,
